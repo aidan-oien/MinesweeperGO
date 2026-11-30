@@ -6,9 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_nx0e2"]
 [ext_resource type="Texture2D" uid="uid://2dtn6iggh2gs" path="res://Assets/cog.png" id="4_yd3r8"]
 [ext_resource type="StyleBox" uid="uid://cpor7q4pqgonk" path="res://panel_container.tres" id="5_3finx"]
+[ext_resource type="Texture2D" uid="uid://cdo6w5oyqvqa6" path="res://Assets/flag_pressed.png" id="5_bn74a"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="5_nx0e2"]
 [ext_resource type="Texture2D" uid="uid://dlk35a05jbpfx" path="res://Assets/face.png" id="5_yd3r8"]
 [ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="6_hrb5l"]
+[ext_resource type="Texture2D" uid="uid://dxaayniblqr13" path="res://Assets/face_pressed.png" id="10_5tnrx"]
+[ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="12_qj18n"]
 
 [node name="MinesweeperBoard" type="Control" unique_id=408746770]
 layout_mode = 3
@@ -83,10 +86,14 @@ timer_label = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBo
 board_container = NodePath("../../..")
 
 [node name="TopBar" type="MarginContainer" parent="." unique_id=1902768310]
-layout_mode = 0
-offset_left = 46.0
-offset_right = 314.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.0
+offset_right = 136.0
 offset_bottom = 72.0
+grow_horizontal = 2
 size_flags_horizontal = 4
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
@@ -135,6 +142,7 @@ alignment = 1
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("1_ad7k2")
+texture_pressed = ExtResource("5_bn74a")
 stretch_mode = 4
 
 [node name="MarginContainer2" type="MarginContainer" parent="TopBar/MarginContainer/MarginContainer12/HBoxContainer" unique_id=423213347]
@@ -173,6 +181,7 @@ patch_margin_bottom = 2
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("5_yd3r8")
+texture_pressed = ExtResource("10_5tnrx")
 stretch_mode = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="TopBar/MarginContainer/MarginContainer12/HBoxContainer" unique_id=1626424404]
@@ -211,6 +220,7 @@ patch_margin_bottom = 2
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("4_yd3r8")
+texture_pressed = ExtResource("12_qj18n")
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="." unique_id=39028769]

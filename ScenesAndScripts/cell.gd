@@ -110,13 +110,14 @@ func wrong_flag():
 
 func _on_button_down() -> void:
 	button_held.emit()
-	timer.wait_time = 0.4
+	timer.wait_time = 0.3
 	timer.start()
 	label.position = Vector2( TEXT_POS_PRESSED_X, TEXT_POS_PRESSED_Y )
 
 func _on_held() -> void:
 	timer.stop()
 	isHeld = true
+	Input.vibrate_handheld( 50, 0.3 )
 	cell_interacted.emit( isHeld )
 
 func _on_mouse_exited() -> void:
@@ -127,6 +128,7 @@ func _on_pressed() -> void:
 	label.position = Vector2( TEXT_POS_X, TEXT_POS_Y )
 	if !isHeld:
 		timer.stop()
+		Input.vibrate_handheld( 50, 0.1 )
 		cell_interacted.emit( isHeld )
 	else:
 		isHeld = false

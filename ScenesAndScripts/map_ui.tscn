@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://c4s1bspcadnyr" path="res://Assets/nearbyPeople.png" id="3_bgddt"]
 [ext_resource type="Texture2D" uid="uid://ckj86x665ufem" path="res://Assets/leaderboard.png" id="4_3ny4w"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_py8ng"]
+[ext_resource type="Texture2D" uid="uid://dl5xg8ncc8a7x" path="res://Assets/nearbyPeople_pressed.png" id="6_px6ne"]
+[ext_resource type="Texture2D" uid="uid://di576q0d5foa1" path="res://Assets/leaderboard_press.png" id="8_i4pjc"]
+[ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="10_xc8ig"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khxjx"]
 bg_color = Color(0, 0.19607843, 0, 1)
@@ -257,16 +260,19 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 texture_normal = ExtResource("3_bgddt")
+texture_pressed = ExtResource("6_px6ne")
 stretch_mode = 4
 
 [node name="leaderboard" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=800145789]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 texture_normal = ExtResource("4_3ny4w")
+texture_pressed = ExtResource("8_i4pjc")
 stretch_mode = 6
 
 [node name="settings" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=212368044]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 texture_normal = ExtResource("3_4cch8")
+texture_pressed = ExtResource("10_xc8ig")
 stretch_mode = 4

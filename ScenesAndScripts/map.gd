@@ -32,4 +32,4 @@ func _physics_process( _delta: float ) -> void:
 		camera_vel = lerp( camera_vel, 0.0, 0.025)
 		#if ((int) ( camera_vel * 100 )) / 100.0 == 0:
 			#camera_vel = 0.0;
-		print(camera_vel)
+		#print(camera_vel)

@@ -18,8 +18,6 @@ signal gameComplete( isWin : bool, timeToCompletion : int, seed : String )
 var SEED : String = "Health Sciences: IIajsdhjkajhsdkjhaskdjh"
 var COLS : int = 16
 var ROWS : int = 30
-#var COLS : int = 10
-#var ROWS : int = 10
 var MINES : int = 99 # numbers above TOTAL will be clamped
 
 var TOTAL : int = COLS * ROWS
@@ -80,7 +78,7 @@ func _input( event ):
 			lock_cells()
 			if !game_complete:
 				face_button.texture_normal = load( "res://Assets/face.png" )
-				face_button.texture_pressed = load( "res://Assets/face.png" )
+				face_button.texture_pressed = load( "res://Assets/face_pressed.png" )
 			dragging = true
 		if !dragging:
 			predrag += 1
@@ -90,10 +88,11 @@ func _input( event ):
 	
 	if event is InputEventScreenTouch:
 		is_screen_touched = !is_screen_touched
+		if !is_screen_touched:
+			magnifyGestureFirstTap = true
 		if !is_screen_touched and !game_complete:
 			unlock_cells()
 			dragging = false
-			magnifyGestureFirstTap = true
 			predrag = 0
 	
 	if event is InputEventMagnifyGesture:
@@ -101,7 +100,7 @@ func _input( event ):
 		# zoom by pinching on mobile
 		if !game_complete:
 			face_button.texture_normal = load( "res://Assets/face.png" )
-			face_button.texture_pressed = load( "res://Assets/face.png" )
+			face_button.texture_pressed = load( "res://Assets/face_pressed.png" )
 		if event.factor < 1 and board_container.scale.x > 0.8 or event.factor > 1 and board_container.scale.x < 3.0:
 			zoom( event.position, (event.factor - 1) * 100, true )
 		
@@ -193,7 +192,7 @@ func _make_cell( x : int, y : int ) -> Cell:
 # this function runs whenever a cell is pressed or held
 func cell_update( isHeld : bool, cell: Cell  ) -> void: 
 	face_button.texture_normal = load( "res://Assets/face.png" )
-	face_button.texture_pressed = load( "res://Assets/face.png" )
+	face_button.texture_pressed = load( "res://Assets/face_pressed.png" )
 	
 	if timer.is_stopped():
 		timer.start()
@@ -269,7 +268,7 @@ func check_win_state() -> void:
 		lock_cells()
 		timer.stop()
 		face_button.texture_normal = load( "res://Assets/face_win.png" )
-		face_button.texture_pressed = load( "res://Assets/face_win.png" )
+		face_button.texture_pressed = load( "res://Assets/face_win_pressed.png" )
 		print("win!")
 		gameComplete.emit( true, time, SEED )
 
@@ -279,7 +278,7 @@ func reveal_mines( hitCell : Cell ) -> void:
 	lock_cells()
 	timer.stop()
 	face_button.texture_normal = load( "res://Assets/face_dead.png" )
-	face_button.texture_pressed = load( "res://Assets/face_dead.png" )
+	face_button.texture_pressed = load( "res://Assets/face_dead_pressed.png" )
 	print("loss...")
 	all_cells( func( cell : Cell ):
 		if cell.isMine and cell != hitCell:
@@ -306,12 +305,15 @@ func unlock_cells() -> void:
 func _on_flag_button_pressed() -> void:
 	flagmode = !flagmode
 	var flagButtonTexture : CompressedTexture2D
+	var flagButtonTexturePressed : CompressedTexture2D
 	if !flagmode:
 		flagButtonTexture = load( "res://Assets/flag.png" )
+		flagButtonTexturePressed = load( "res://Assets/flag_pressed.png" )
 	else:
 		flagButtonTexture = load( "res://Assets/flag_flagmode.png" )
+		flagButtonTexturePressed = load( "res://Assets/flag_flagmode_pressed.png" )
 	flag_button.texture_normal = flagButtonTexture
-	flag_button.texture_pressed = flagButtonTexture
+	flag_button.texture_pressed = flagButtonTexturePressed
 	
 	Cell.flagmode = flagmode
 	
@@ -337,7 +339,7 @@ func _on_face_button_pressed() -> void:
 	time = 0
 	timer_label.text = "%03d" % time
 	face_button.texture_normal = load( "res://Assets/face.png" )
-	face_button.texture_pressed = load( "res://Assets/face.png" )
+	face_button.texture_pressed = load( "res://Assets/face_pressed.png" )
 
 # settings button functionality
 func _on_settings_button_pressed() -> void:
@@ -345,7 +347,7 @@ func _on_settings_button_pressed() -> void:
 
 func cell_held() -> void:
 	face_button.texture_normal = load( "res://Assets/face_click.png" )
-	face_button.texture_pressed = load( "res://Assets/face_click.png" )
+	face_button.texture_pressed = load( "res://Assets/face_click_pressed.png" )
 
 # pass in a function you'd like to have happen to every cell on the board
 func all_cells( function : Callable ) -> void:
