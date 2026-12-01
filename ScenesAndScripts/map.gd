@@ -28,9 +28,12 @@ var boardMarkers : Dictionary[ int, BoardMarker ]
 var markerHovered : bool = false
 var hoveredMarkerId : int = 0
 
+var dragging : bool = false
+
 func _input( event ):
 	if event is InputEventScreenDrag:
 		if !mouseBlock:
+			dragging = true
 			print(event.relative.x)
 			camera_anchor.rotation.y -= event.relative.x / 200
 			camera_vel = event.relative.x
@@ -40,8 +43,10 @@ func _input( event ):
 		is_screen_touched = event.pressed
 		if is_screen_touched:
 			camera_vel = 0.0
-			if !markerHovered:
+		else:
+			if !markerHovered and !dragging:
 				boardMarkers.get(hoveredMarkerId).deselectMarker()
+			dragging = false
 		mouseBlock = isUISelected
 		print(mouseBlock)
 	
