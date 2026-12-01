@@ -18,10 +18,12 @@ size = Vector2(0.02, 0.5)
 next_pass = ExtResource("1_wqa5l")
 shading_mode = 0
 albedo_texture = ExtResource("1_tkf0t")
+texture_filter = 0
 billboard_mode = 2
 point_size = 73.5
 use_z_clip_scale = true
 z_clip_scale = 0.99
+proximity_fade_distance = 28.5
 
 [sub_resource type="QuadMesh" id="QuadMesh_fnwo5"]
 material = SubResource("StandardMaterial3D_xmkr1")

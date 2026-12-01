@@ -36,7 +36,7 @@ project/assembly_name="MinesweeperGO"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/PraxisMapperGPSPlugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/PraxisMapperGPSPlugin/plugin.cfg", "res://addons/ToastPlugin/plugin.cfg")
 
 [filesystem]
 
@@ -57,3 +57,4 @@ textures/canvas_textures/default_texture_filter=3
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
+textures/default_filters/use_nearest_mipmap_filter=true
