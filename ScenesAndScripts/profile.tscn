@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="1_1q1b1"]
 [ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="1_18lhw"]
+[ext_resource type="Script" uid="uid://df3bmobnn5ksn" path="res://ScenesAndScripts/profile_page.gd" id="1_l5fpm"]
 [ext_resource type="Texture2D" uid="uid://b10uqnffryyxx" path="res://Assets/placeholder_image.png" id="2_18lhw"]
 [ext_resource type="Texture2D" uid="uid://bx6l48c2f4wbv" path="res://Assets/edit.png" id="3_l5fpm"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_mvqhw"]
@@ -24,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_l5fpm")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1579544362]
 layout_mode = 1
@@ -76,11 +78,21 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="ColorRect" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer2/MarginContainer" unique_id=1562248352]
+[node name="pfp" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer2/MarginContainer" unique_id=1562248352]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture = ExtResource("2_18lhw")
-expand_mode = 4
+expand_mode = 1
 stretch_mode = 6
+
+[node name="Edit_pfp_Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer2/MarginContainer" unique_id=1574219691]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+texture_normal = ExtResource("3_l5fpm")
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=652392394]
 layout_mode = 2
@@ -109,13 +121,22 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1768671862]
+[node name="Name_Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1768671862]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "xXx_SealLover_xXx"
 
-[node name="Back Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=681981036]
+[node name="Name_Edit" type="LineEdit" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/Name_Label" unique_id=2037268468]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 149.2271
+offset_bottom = 31.0
+flat = true
+
+[node name="Edit_Name_Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=681981036]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 texture_normal = ExtResource("3_l5fpm")
@@ -254,7 +275,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer2" unique_id=2114741069]
+[node name="Expert_Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer2" unique_id=2114741069]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -267,7 +289,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer3" unique_id=909348707]
+[node name="Hard_Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer3" unique_id=909348707]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -280,7 +303,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer4" unique_id=1095996108]
+[node name="Medium_Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer4" unique_id=1095996108]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -293,7 +317,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer5" unique_id=548593239]
+[node name="Easy_Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer5" unique_id=548593239]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -335,7 +360,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer7" unique_id=1744855155]
+[node name="Expert_Avg" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer7" unique_id=1744855155]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -348,7 +374,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer8" unique_id=2056840409]
+[node name="Hard_Avg" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer8" unique_id=2056840409]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -361,7 +388,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer9" unique_id=446844099]
+[node name="Medium_Avg" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer9" unique_id=446844099]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -374,7 +402,8 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer10" unique_id=1917618878]
+[node name="Easy_Avg" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/MarginContainer10" unique_id=1917618878]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.29954743, 0.29954746, 0.29954734, 1)
 theme_override_font_sizes/font_size = 16
@@ -386,7 +415,14 @@ theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_bottom = 8
 
-[node name="Back Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer3" unique_id=264296603]
+[node name="Back_Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer3" unique_id=264296603]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 texture_normal = ExtResource("5_7krmm")
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1052740554]
+unique_name_in_owner = true
+access = 2
+filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; Images")
+use_native_dialog = true

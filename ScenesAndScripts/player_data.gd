@@ -7,6 +7,10 @@ var sound_override := "None"
 var theme := "Classic"
 var theme_color := Color(1, 1, 1)
 var text_color := Color.BLACK
+var pfp: Texture2D
+var player_name := "Player"
+var solved := {"Easy": 0, "Medium": 0, "Hard": 0, "Expert": 0}
+var total_time:= {"Easy": 0.0, "Medium": 0.0, "Hard": 0.0, "Expert": 0.0}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,10 +20,15 @@ func _ready() -> void:
 	actual_volume()
 	theme_pick()
 	get_tree().node_added.connect(themes)
+	load_image()
+	load_stats()
 
-func save_image(texture: Texture2D) -> void:
-	var pfp := texture.get_image()
-	pfp.save_png("user://pfp.png")
+#dude if i have two change this image pfp thing one more time im going to cry
+func save_image(image: Image) -> void:
+	while image.get_width() > 256 and image.get_height() > 256:
+		image.shrink_x2()
+	image.save_png("user://pfp.png")
+	pfp = ImageTexture.create_from_image(image)
 
 func save_setts() -> void:
 	var config_file := ConfigFile.new()
@@ -64,3 +73,41 @@ func themes(node: Node) -> void:
 		node.self_modulate = theme_color
 	if node is Label and node.get_theme_color("font color") != Color.RED: #so it skips over the level
 		node.add_theme_color_override("font_color", text_color)
+		
+
+#dont mind me putting this here cause the only order i care about is when i worked on it
+func load_image() -> void:
+	if FileAccess.file_exists("user://pfp.png"):
+		pfp = ImageTexture.create_from_image(Image.load_from_file("user://pfp.png"))
+
+func save_stats() -> void:
+	var config_file := ConfigFile.new()
+	config_file.set_value("player", "player_name", player_name)
+	config_file.set_value("player", "solved", solved)
+	config_file.set_value("player", "total_time", total_time)
+	config_file.save("user://player.cfg")
+
+func load_stats() -> void:
+	var config_file := ConfigFile.new()
+	config_file.load("user://player.cfg")
+	player_name = config_file.get_value("player", "player_name", player_name)
+	solved = config_file.get_value("player", "solved", solved)
+	total_time = config_file.get_value("player", "total_time", total_time)
+
+func change_name(text: String) -> void:
+	player_name = text.strip_edges()
+	save_stats()
+
+#highkey wont know if this will work so uhhh :D
+#to track it'll just be PlayerData.board_solved(difficulty(string), time(float)) time should be seconds btw
+# difficulties btw: var solved := {"Easy": 0, "Medium": 0, "Hard": 0, "Expert": 0}
+func board_solved (difficulty: String, time:float) -> void:
+	solved[difficulty] += 1
+	total_time[difficulty] += time
+	save_stats()
+
+func avg_time(difficulty: String) -> String:
+	if solved[difficulty] == 0:
+		return "0:00"
+	var avg := int(total_time[difficulty]/solved[difficulty])
+	return "%d:%02d" % [avg / 60, avg%60]
