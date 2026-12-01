@@ -12,7 +12,10 @@ const MAX_ACCURACY_M := 50.0
 @export var tiles: TileManager
 @export var player: Node3D
 @export var testMesh: MeshInstance3D
+@export var map_ui: Control
 
+var isUISelected : bool
+var mouseBlock : bool
 var is_screen_touched := false
 var camera_vel := 0.0
 var target_pos := Vector3.ZERO
@@ -23,18 +26,23 @@ var debug_label: Label
 
 func _input( event ):
 	if event is InputEventScreenDrag:
-		print(event.relative.x)
-		camera_anchor.rotation.y -= event.relative.x / 200
-		camera_vel = event.relative.x
-		if camera_vel <= 1.0 and camera_vel >= -1.0:
-			camera_vel = 0
-	elif event is InputEventScreenTouch:
+		if !mouseBlock:
+			print(event.relative.x)
+			camera_anchor.rotation.y -= event.relative.x / 200
+			camera_vel = event.relative.x
+			if camera_vel <= 1.0 and camera_vel >= -1.0:
+				camera_vel = 0
+	if event is InputEventScreenTouch:
 		is_screen_touched = event.pressed
 		if is_screen_touched:
 			camera_vel = 0.0
+		mouseBlock = isUISelected
+		print(mouseBlock)
 	
 func _ready() -> void:
 	Orientation.orientation_changed.connect( _on_orientation_changed )
+	
+	map_ui.isUISelected.connect( setUISelected )
 	
 	var missing := PackedStringArray()
 	if camera_anchor == null: missing.append("camera_anchor")
@@ -154,3 +162,6 @@ func _on_orientation_changed( orientation : int ):
 		#camera.position.z = 8.0
 		camera.fov = 50
 		camera_angle.rotation.x = deg_to_rad(-20.0)
+
+func setUISelected( isSelected : bool ):
+	isUISelected = isSelected
