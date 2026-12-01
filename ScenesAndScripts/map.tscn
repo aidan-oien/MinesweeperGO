@@ -43,7 +43,7 @@ player = NodePath("Player")
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraAnchor" unique_id=1900181709]
-transform = Transform3D(1.0000001, 0, 0, 0, 0.9432227, 0.33216113, 0, -0.33216116, 0.94322276, -2.9802322e-07, 2.1410615, 2.883776)
+transform = Transform3D(1.0000001, 0, 0, 0, 0.94608533, 0.32391745, 0, -0.32391742, 0.94608545, 0, 1.551, 2.884)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraAnchor" unique_id=1663253893]
 transform = Transform3D(0.8511012, -0.4646111, 0.24446537, 0, 0.46564683, 0.8849707, -0.5250017, -0.75319964, 0.39631256, 0, 1.2762923, 0)

@@ -69,10 +69,7 @@ func _physics_process( _delta: float ) -> void:
 		camera_vel = lerp( camera_vel, 0.0, 0.025)
 		#if ((int) ( camera_vel * 100 )) / 100.0 == 0:
 			#camera_vel = 0.0;
-<<<<<<< HEAD
 		#print(camera_vel)
-=======
-		print(camera_vel)
 
 func on_gps_update(lat: float, lon: float) -> void:
 	target_pos = tiles.latlon_to_world(lat, lon)
@@ -133,4 +130,3 @@ func _make_debug_label() -> void:
 func _set_debug(text: String) -> void:
 	if debug_label:
 		debug_label.text = text
->>>>>>> functional-map
