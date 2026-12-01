@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bjpyqr8w0haky"]
 
-[ext_resource type="Texture2D" uid="uid://cbgcfsjja43vb" path="res://Assets/boardMapLocation.png" id="1_tkf0t"]
+[ext_resource type="Script" uid="uid://oy2vn1u88w4q" path="res://ScenesAndScripts/board_marker.gd" id="1_045xw"]
 [ext_resource type="Material" uid="uid://cy6u15y7mqgvw" path="res://marker_material.tres" id="1_wqa5l"]
+[ext_resource type="PackedScene" uid="uid://c5lkjotepsxoj" path="res://ScenesAndScripts/board_marker_UI.tscn" id="3_045xw"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_xmkr1"]
 material = ExtResource("1_wqa5l")
@@ -14,26 +15,22 @@ rings = 4
 material = ExtResource("1_wqa5l")
 size = Vector2(0.04, 0.75)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmkr1"]
-next_pass = ExtResource("1_wqa5l")
-shading_mode = 0
-albedo_texture = ExtResource("1_tkf0t")
-texture_filter = 0
-billboard_mode = 2
-point_size = 73.5
-use_z_clip_scale = true
-z_clip_scale = 0.99
-proximity_fade_distance = 28.5
-
 [sub_resource type="QuadMesh" id="QuadMesh_fnwo5"]
-material = SubResource("StandardMaterial3D_xmkr1")
-size = Vector2(1.5, 2.1)
+size = Vector2(1.36, 2.48)
 
-[sub_resource type="QuadMesh" id="QuadMesh_1pbjg"]
-material = ExtResource("1_wqa5l")
-size = Vector2(1.6, 2.2)
+[sub_resource type="ViewportTexture" id="ViewportTexture_wv0mq"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwc55"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_wv0mq")
 
 [node name="boardMaker" type="Node3D" unique_id=556395085]
+script = ExtResource("1_045xw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=175675919]
 mesh = SubResource("SphereMesh_xmkr1")
@@ -43,9 +40,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42183477, 0)
 mesh = SubResource("QuadMesh_hwc55")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1960952061]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8297094, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5601414, 0.044887364)
 mesh = SubResource("QuadMesh_fnwo5")
+surface_material_override/0 = SubResource("StandardMaterial3D_hwc55")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1505771869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00017380714, 1.8264961, 0.0010266304)
-mesh = SubResource("QuadMesh_1pbjg")
+[node name="SubViewport" type="SubViewport" parent="." unique_id=407869470]
+transparent_bg = true
+gui_embed_subwindows = true
+size = Vector2i(136, 248)
+
+[node name="HBoxContainer2" parent="SubViewport" unique_id=1641234722 instance=ExtResource("3_045xw")]

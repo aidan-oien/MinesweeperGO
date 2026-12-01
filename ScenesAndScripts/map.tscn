@@ -143,7 +143,7 @@ transform = Transform3D(0.93969256, 0, -0.34202006, 0, 0.99999994, 0, 0.3420201,
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraAnchor/cameraAngle" unique_id=1900181709]
-transform = Transform3D(1, 1.4901161e-08, 2.9802322e-08, -4.4703484e-08, 0.99984765, -0.017452449, 2.9802322e-08, 0.01745236, 0.999848, 2.3841858e-07, -4.7683716e-07, 13)
+transform = Transform3D(0.99999994, 4.4703484e-08, 0, -4.4703484e-08, 0.9998477, -0.017452357, 2.9802322e-08, 0.01745236, 0.9998479, -4.7683716e-07, -4.7683716e-07, 13)
 far = 30.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraAnchor" unique_id=1663253893]
@@ -156,14 +156,17 @@ environment = SubResource("Environment_hwc55")
 
 [node name="mapUI" parent="." unique_id=2095448302 instance=ExtResource("4_p5pve")]
 
-[node name="boardMaker" parent="." unique_id=556395085 instance=ExtResource("5_urblq")]
+[node name="boardMaker" parent="." unique_id=556395085 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+cameraAnchor = NodePath("../CameraAnchor")
 
-[node name="boardMaker2" parent="." unique_id=398906142 instance=ExtResource("5_urblq")]
+[node name="boardMaker2" parent="." unique_id=398906142 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+cameraAnchor = NodePath("../CameraAnchor")
 
-[node name="boardMaker3" parent="." unique_id=1936253925 instance=ExtResource("5_urblq")]
+[node name="boardMaker3" parent="." unique_id=1936253925 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
+cameraAnchor = NodePath("../CameraAnchor")
 
 [node name="Player" type="Marker3D" parent="." unique_id=2009664532]
 

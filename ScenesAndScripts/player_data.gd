@@ -110,4 +110,5 @@ func avg_time(difficulty: String) -> String:
 	if solved[difficulty] == 0:
 		return "0:00"
 	var avg := int(total_time[difficulty]/solved[difficulty])
+	@warning_ignore("integer_division")
 	return "%d:%02d" % [avg / 60, avg%60]

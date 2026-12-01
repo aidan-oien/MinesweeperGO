@@ -19,6 +19,7 @@ config/icon="res://Assets/icon.svg"
 
 PlayerData="*uid://cdq31lr6e8qyq"
 Orientation="*uid://br5lya82kqwx8"
+Globals="*uid://dbmhdv4ygihni"
 
 [display]
 
