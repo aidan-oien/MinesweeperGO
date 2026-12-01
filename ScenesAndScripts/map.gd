@@ -58,6 +58,13 @@ func _ready() -> void:
 		tiles.set_origin(START_LAT, START_LON)
 		tiles.update_center(Vector3.ZERO)
 	
+	var marker := load( "res://ScenesAndScripts/board_marker.tscn" )
+	var markerInstance : BoardMarker = marker.instantiate()
+	markerInstance.set_camera_anchor( camera_anchor )
+	markerInstance.position = Vector3(4,0,3)
+	add_child( markerInstance )
+	
+	
 func _process( _delta: float ) -> void:
 	# PC-only stand-in for GPS. Movement is relative to where the camera faces.
 	if not OS.has_feature("android"):

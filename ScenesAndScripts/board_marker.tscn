@@ -29,6 +29,9 @@ alpha_antialiasing_mode = 0
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_wv0mq")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hwc55"]
+size = Vector3(1.36, 2.48, 0.1)
+
 [node name="boardMaker" type="Node3D" unique_id=556395085]
 script = ExtResource("1_045xw")
 
@@ -44,9 +47,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5601414, 0.044887364)
 mesh = SubResource("QuadMesh_fnwo5")
 surface_material_override/0 = SubResource("StandardMaterial3D_hwc55")
 
+[node name="Area3D" type="Area3D" parent="MeshInstance3D3" unique_id=1179732771]
+collision_layer = 2
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D3/Area3D" unique_id=1614101964]
+shape = SubResource("BoxShape3D_hwc55")
+
 [node name="SubViewport" type="SubViewport" parent="." unique_id=407869470]
 transparent_bg = true
 gui_embed_subwindows = true
 size = Vector2i(136, 248)
+render_target_update_mode = 4
 
 [node name="HBoxContainer2" parent="SubViewport" unique_id=1641234722 instance=ExtResource("3_045xw")]

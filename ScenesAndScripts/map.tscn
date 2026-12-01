@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dt5ygslnv6e2d" path="res://ScenesAndScripts/map_ui.tscn" id="4_p5pve"]
 [ext_resource type="Script" uid="uid://do8gyrqmrngys" path="res://ScenesAndScripts/tile_manager.gd" id="5_1fk8k"]
 [ext_resource type="Texture2D" uid="uid://bdigqixwdd332" path="res://Assets/texture_dev_01.png" id="5_13xtt"]
-[ext_resource type="PackedScene" uid="uid://bjpyqr8w0haky" path="res://ScenesAndScripts/board_marker.tscn" id="5_urblq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmkr1"]
 sky_top_color = Color(0.23026454, 0.4507408, 1, 1)
@@ -155,18 +154,6 @@ light_energy = 2.0
 environment = SubResource("Environment_hwc55")
 
 [node name="mapUI" parent="." unique_id=2095448302 instance=ExtResource("4_p5pve")]
-
-[node name="boardMaker" parent="." unique_id=556395085 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
-cameraAnchor = NodePath("../CameraAnchor")
-
-[node name="boardMaker2" parent="." unique_id=398906142 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
-cameraAnchor = NodePath("../CameraAnchor")
-
-[node name="boardMaker3" parent="." unique_id=1936253925 node_paths=PackedStringArray("cameraAnchor") instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
-cameraAnchor = NodePath("../CameraAnchor")
 
 [node name="Player" type="Marker3D" parent="." unique_id=2009664532]
 
