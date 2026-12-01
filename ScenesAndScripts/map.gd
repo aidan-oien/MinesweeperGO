@@ -9,6 +9,7 @@ const MAX_ACCURACY_M := 50.0
 @export var camera_anchor: Marker3D
 @export var tiles: TileManager
 @export var player: Node3D
+@export var pois: PoiManager
 
 var is_screen_touched := false
 var camera_vel := 0.0
@@ -35,6 +36,7 @@ func _ready() -> void:
 	if camera_anchor == null: missing.append("camera_anchor")
 	if tiles == null: missing.append("tiles")
 	if player == null: missing.append("player")
+	if pois == null: missing.append("pois")
 	if not missing.is_empty():
 		push_error("Not assigned in Inspector: " + ", ".join(missing))
 		set_process(false)
@@ -62,6 +64,7 @@ func _process( _delta: float ) -> void:
 	player.position = player.position.lerp(target_pos, 1.0 - exp(-8.0 * _delta))
 	camera_anchor.position = player.position
 	tiles.update_center(player.position)
+	pois.update_center(player.position)
 	
 func _physics_process( _delta: float ) -> void:
 	if camera_vel != 0 and !is_screen_touched:

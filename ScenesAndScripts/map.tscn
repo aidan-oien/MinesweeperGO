@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dt5ygslnv6e2d" path="res://ScenesAndScripts/map_ui.tscn" id="4_p5pve"]
 [ext_resource type="Script" uid="uid://do8gyrqmrngys" path="res://ScenesAndScripts/tile_manager.gd" id="5_1fk8k"]
 [ext_resource type="PackedScene" uid="uid://bjpyqr8w0haky" path="res://ScenesAndScripts/board_marker.tscn" id="5_urblq"]
+[ext_resource type="Script" uid="uid://l5nhpj01ry3d" path="res://ScenesAndScripts/poi_manager.gd" id="6_13xtt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmkr1"]
 sky_top_color = Color(0.3014234, 0.58564836, 0.76662046, 1)
@@ -33,11 +34,12 @@ emission_enabled = true
 emission = Color(0, 0.7372549, 1, 1)
 emission_energy_multiplier = 0.5
 
-[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "tiles", "player")]
+[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "tiles", "player", "pois")]
 script = ExtResource("1_e0an3")
 camera_anchor = NodePath("CameraAnchor")
 tiles = NodePath("Tiles")
 player = NodePath("Player")
+pois = NodePath("PointsOfInterest")
 
 [node name="CameraAnchor" type="Marker3D" parent="." unique_id=873600687]
 transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0, 0, 0)
@@ -72,3 +74,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_wijl4")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=1061361531]
 script = ExtResource("5_1fk8k")
+
+[node name="PointsOfInterest" type="Node3D" parent="." unique_id=680315419 node_paths=PackedStringArray("tiles")]
+script = ExtResource("6_13xtt")
+tiles = NodePath("../Tiles")
+marker_scene = ExtResource("5_urblq")
