@@ -18,7 +18,7 @@ func _ready() -> void:
 	load_setts()
 	save_setts() #if youre reading this AIDAN let a man name his functions in a FUN(C)ky way.
 	actual_volume()
-	theme_pick()
+	#theme_pick()
 	get_tree().node_added.connect(themes)
 	load_image()
 	load_stats()

@@ -7,11 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://bjpyqr8w0haky" path="res://ScenesAndScripts/board_marker.tscn" id="5_urblq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmkr1"]
-sky_top_color = Color(0.3014234, 0.58564836, 0.76662046, 1)
-sky_horizon_color = Color(0.75961065, 0.8831679, 0.9473396, 1)
+sky_top_color = Color(0.23026454, 0.4507408, 1, 1)
+sky_horizon_color = Color(0.6745098, 0.9411765, 0.9764706, 1)
 sky_curve = 0.25
-ground_bottom_color = Color(0.7607843, 0.88235295, 0.9490196, 1)
-ground_horizon_color = Color(0.7607843, 0.88235295, 0.9490196, 1)
+ground_bottom_color = Color(0.7795129, 0.96037155, 0.9844052, 1)
+ground_horizon_color = Color(0.6745098, 0.9411765, 0.9764706, 1)
+ground_curve = 0.01552894
 
 [sub_resource type="Sky" id="Sky_fnwo5"]
 sky_material = SubResource("ProceduralSkyMaterial_xmkr1")
@@ -19,19 +20,106 @@ sky_material = SubResource("ProceduralSkyMaterial_xmkr1")
 [sub_resource type="Environment" id="Environment_hwc55"]
 background_mode = 2
 sky = SubResource("Sky_fnwo5")
+sky_custom_fov = 100.0
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.7607843, 0.88235295, 0.9490196, 1)
+fog_light_color = Color(0.78039217, 0.9607843, 0.9843137, 1)
 fog_density = 1.0
 fog_sky_affect = 0.0
-fog_depth_begin = 1.0
-fog_depth_end = 20.0
+fog_depth_curve = 3.0
+fog_depth_begin = 5.0
+fog_depth_end = 30.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wijl4"]
 albedo_color = Color(0, 0.7372549, 1, 1)
 emission_enabled = true
 emission = Color(0, 0.7372549, 1, 1)
 emission_energy_multiplier = 0.5
+
+[sub_resource type="Shader" id="Shader_1fk8k"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+}
+
+void fragment() {
+// ColorConstant:8
+	vec4 n_out8p0 = vec4(0.000000, 0.200000, 1.000000, 1.000000);
+
+
+// Fresnel:2
+	float n_in2p3 = 0.80000;
+	float n_out2p0 = pow(1.0 - clamp(dot(VIEW,vec3(0.0,0.0,1.0)), 0.0, 1.0), n_in2p3);
+
+
+// ColorConstant:7
+	vec4 n_out7p0 = vec4(0.000000, 10.000000, 30.000000, 1.000000);
+
+
+// Output:0
+	ALBEDO = vec3(n_out8p0.xyz);
+	ALPHA = n_out2p0;
+	EMISSION = vec3(n_out7p0.xyz);
+	RIM = n_out2p0;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13xtt"]
+render_priority = 0
+shader = SubResource("Shader_1fk8k")
+shader_parameter/albedo = Color(0, 0.78431374, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hwc55"]
+material = SubResource("ShaderMaterial_13xtt")
+top_radius = 6.5
+bottom_radius = 1.0
+height = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnwo5"]
+shading_mode = 0
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_hwc55"]
+material = SubResource("StandardMaterial3D_fnwo5")
+inner_radius = 6.45
+outer_radius = 6.5
+rings = 128
+ring_segments = 4
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fnwo5"]
+size = Vector2(1000, 1000)
 
 [node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "tiles", "player")]
 script = ExtResource("1_e0an3")
@@ -40,13 +128,16 @@ tiles = NodePath("Tiles")
 player = NodePath("Player")
 
 [node name="CameraAnchor" type="Marker3D" parent="." unique_id=873600687]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 0, 0, 0)
+transform = Transform3D(0.93969256, 0.116977766, -0.32139376, 0, 0.9396926, 0.3420201, 0.3420201, -0.3213938, 0.88302207, 0, 0.82368755, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraAnchor" unique_id=1900181709]
-transform = Transform3D(1.0000001, 0, 0, 0, 0.94608533, 0.32391745, 0, -0.32391742, 0.94608545, 0, 1.551, 2.884)
+transform = Transform3D(1.0000001, 0, 0, 0, 0.99619466, -0.087155744, 0, 0.08715573, 0.99619484, 0, 0, 13)
+far = 30.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraAnchor" unique_id=1663253893]
 transform = Transform3D(0.8511012, -0.4646111, 0.24446537, 0, 0.46564683, 0.8849707, -0.5250017, -0.75319964, 0.39631256, 0, 1.2762923, 0)
+light_color = Color(1, 0.85490197, 0, 1)
+light_energy = 2.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1867434079]
 environment = SubResource("Environment_hwc55")
@@ -54,21 +145,33 @@ environment = SubResource("Environment_hwc55")
 [node name="mapUI" parent="." unique_id=2095448302 instance=ExtResource("4_p5pve")]
 
 [node name="boardMaker" parent="." unique_id=556395085 instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
 
 [node name="boardMaker2" parent="." unique_id=398906142 instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
 
 [node name="boardMaker3" parent="." unique_id=1936253925 instance=ExtResource("5_urblq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
 
 [node name="Player" type="Marker3D" parent="." unique_id=2009664532]
-transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
 
 [node name="3dDude" type="MeshInstance3D" parent="Player" unique_id=2030547077]
-transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0.016569294, 1.026034, 0.0007518131)
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.4, 0)
 mesh = ExtResource("1_c7s6e")
 surface_material_override/0 = SubResource("StandardMaterial3D_wijl4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1628436163]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+mesh = SubResource("CylinderMesh_hwc55")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Player" unique_id=1141429121]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0)
+mesh = SubResource("TorusMesh_hwc55")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=893568340]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_fnwo5")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=1061361531]
 script = ExtResource("5_1fk8k")

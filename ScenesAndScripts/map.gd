@@ -45,7 +45,7 @@ func _ready() -> void:
 	_make_debug_label()
 
 	if OS.get_name() == "Android":
-		_set_debug("Waiting for GPS")
+		#_set_debug("Waiting for GPS")
 		_setup_gps()
 	else:
 		# PC: start at the debug location and use the arrow keys.
@@ -100,7 +100,7 @@ func _on_location(data: Dictionary) -> void:
 	var lat := float(data.get("latitude", 0.0))
 	var lon := float(data.get("longitude", 0.0))
 	var acc := float(data.get("accuracy", 9999.0))
-	_set_debug("lat %.5f\nlon %.5f\nacc %.0f m" % [lat, lon, acc])
+	#_set_debug("lat %.5f\nlon %.5f\nacc %.0f m" % [lat, lon, acc])
 
 	if acc > MAX_ACCURACY_M:
 		return
