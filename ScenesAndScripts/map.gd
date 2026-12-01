@@ -7,8 +7,11 @@ const DEBUG_SPEED := 0.5
 const MAX_ACCURACY_M := 50.0 
 
 @export var camera_anchor: Marker3D
+@export var camera_angle: Marker3D
+@export var camera : Camera3D
 @export var tiles: TileManager
 @export var player: Node3D
+@export var testMesh: MeshInstance3D
 
 var is_screen_touched := false
 var camera_vel := 0.0
@@ -31,6 +34,8 @@ func _input( event ):
 			camera_vel = 0.0
 	
 func _ready() -> void:
+	Orientation.orientation_changed.connect( _on_orientation_changed )
+	
 	var missing := PackedStringArray()
 	if camera_anchor == null: missing.append("camera_anchor")
 	if tiles == null: missing.append("tiles")
@@ -49,6 +54,7 @@ func _ready() -> void:
 		_setup_gps()
 	else:
 		# PC: start at the debug location and use the arrow keys.
+		testMesh.visible = false
 		tiles.set_origin(START_LAT, START_LON)
 		tiles.update_center(Vector3.ZERO)
 	
@@ -97,6 +103,7 @@ func _enable_gps() -> void:
 	gps_provider.StartListening()
 
 func _on_location(data: Dictionary) -> void:
+	testMesh.visible = false
 	var lat := float(data.get("latitude", 0.0))
 	var lon := float(data.get("longitude", 0.0))
 	var acc := float(data.get("accuracy", 9999.0))
@@ -130,3 +137,13 @@ func _make_debug_label() -> void:
 func _set_debug(text: String) -> void:
 	if debug_label:
 		debug_label.text = text
+
+func _on_orientation_changed( orientation : int ):
+	if orientation == Orientation.PORTRAIT:
+		#camera.position.z = 13.0
+		camera.fov = 75
+		camera_angle.rotation.x = deg_to_rad(-25.0)
+	else:
+		#camera.position.z = 8.0
+		camera.fov = 50
+		camera_angle.rotation.x = deg_to_rad(-20.0)

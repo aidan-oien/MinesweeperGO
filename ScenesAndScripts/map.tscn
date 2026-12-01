@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b8y5va3a0o36t" path="res://ScenesAndScripts/map.gd" id="1_e0an3"]
 [ext_resource type="PackedScene" uid="uid://dt5ygslnv6e2d" path="res://ScenesAndScripts/map_ui.tscn" id="4_p5pve"]
 [ext_resource type="Script" uid="uid://do8gyrqmrngys" path="res://ScenesAndScripts/tile_manager.gd" id="5_1fk8k"]
+[ext_resource type="Texture2D" uid="uid://bdigqixwdd332" path="res://Assets/texture_dev_01.png" id="5_13xtt"]
 [ext_resource type="PackedScene" uid="uid://bjpyqr8w0haky" path="res://ScenesAndScripts/board_marker.tscn" id="5_urblq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmkr1"]
@@ -118,20 +119,31 @@ outer_radius = 6.5
 rings = 128
 ring_segments = 4
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_fnwo5"]
-size = Vector2(1000, 1000)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fk8k"]
+albedo_texture = ExtResource("5_13xtt")
+uv1_triplanar = true
 
-[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "tiles", "player")]
+[sub_resource type="PlaneMesh" id="PlaneMesh_fnwo5"]
+material = SubResource("StandardMaterial3D_1fk8k")
+size = Vector2(100, 100)
+
+[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "camera_angle", "camera", "tiles", "player", "testMesh")]
 script = ExtResource("1_e0an3")
 camera_anchor = NodePath("CameraAnchor")
+camera_angle = NodePath("CameraAnchor/cameraAngle")
+camera = NodePath("CameraAnchor/cameraAngle/Camera3D")
 tiles = NodePath("Tiles")
 player = NodePath("Player")
+testMesh = NodePath("MeshInstance3D")
 
 [node name="CameraAnchor" type="Marker3D" parent="." unique_id=873600687]
-transform = Transform3D(0.93969256, 0.116977766, -0.32139376, 0, 0.9396926, 0.3420201, 0.3420201, -0.3213938, 0.88302207, 0, 0.82368755, 0)
+transform = Transform3D(0.93969256, 0, -0.34202006, 0, 0.99999994, 0, 0.3420201, 0, 0.93969244, 0, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraAnchor" unique_id=1900181709]
-transform = Transform3D(1.0000001, 0, 0, 0, 0.99619466, -0.087155744, 0, 0.08715573, 0.99619484, 0, 0, 13)
+[node name="cameraAngle" type="Marker3D" parent="CameraAnchor" unique_id=766088182]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraAnchor/cameraAngle" unique_id=1900181709]
+transform = Transform3D(1, 1.4901161e-08, 2.9802322e-08, -4.4703484e-08, 0.99984765, -0.017452449, 2.9802322e-08, 0.01745236, 0.999848, 2.3841858e-07, -4.7683716e-07, 13)
 far = 30.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraAnchor" unique_id=1663253893]
@@ -169,8 +181,6 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0,
 mesh = SubResource("TorusMesh_hwc55")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=893568340]
-transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
-visible = false
 mesh = SubResource("PlaneMesh_fnwo5")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=1061361531]
