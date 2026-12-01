@@ -29,7 +29,7 @@ size_flags_horizontal = 4
 theme = ExtResource("2_fqc5x")
 theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_font_sizes/font_size = 10
-text = "Health Science II"
+text = "[SET NAME HERE]"
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1727697494]

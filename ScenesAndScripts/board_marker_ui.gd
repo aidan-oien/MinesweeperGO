@@ -1,3 +1,4 @@
+class_name BoardMarkerUI
 extends VBoxContainer
 
 #selection elements

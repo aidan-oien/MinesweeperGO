@@ -1,11 +1,29 @@
 class_name BoardMarker
 extends Node3D
 
+var MARKER_MAT : Dictionary = {
+	Globals.EASY: load("res://markerEasy.tres"),
+	Globals.INTERMEDIATE: load("res://markerIntermediate.tres"),
+	Globals.EXPERT: load("res://markerExpert.tres"),
+	3: load("res://markerSelected.tres")
+}
+
 @export var cameraAnchor : Marker3D
 @onready var node_area: Area3D = $MeshInstance3D3/Area3D
 @onready var node_viewport: SubViewport = $SubViewport
 @onready var node_quad: MeshInstance3D = $MeshInstance3D3
 
+@export var ui: BoardMarkerUI
+@onready var markerPoint: MeshInstance3D = $MeshInstance3D
+@onready var markerLine: MeshInstance3D = $MeshInstance3D2
+
+
+static var nextID : int = 0
+var id : int
+var locationName : String
+var difficulty : int
+
+signal markerHovered( isMarkerHovered: bool, markerId : int )
 var selected : bool = false
 
 ## Used for checking if the mouse is inside the Area3D.
@@ -18,32 +36,45 @@ var last_event_pos2D := Vector2()
 var last_event_time := -1.0
 
 func _ready() -> void:
-	pass
+	id = nextID
+	nextID += 1
 	node_area.mouse_entered.connect(_mouse_entered_area)
 	node_area.mouse_exited.connect(_mouse_exited_area)
 	node_area.input_event.connect(_mouse_input_event)
-
-func set_camera_anchor( marker : Marker3D ):
-	cameraAnchor = marker
+	ui.markerPressed.connect( selectMarker )
+	
+func selectMarker():
+	markerPoint.material_override = MARKER_MAT.get( 3 )
+	markerLine.material_override = MARKER_MAT.get( 3 )
+	
+func deselectMarker():
+	ui.deselect()
+	markerPoint.material_override = MARKER_MAT.get( difficulty )
+	markerLine.material_override = MARKER_MAT.get( difficulty )
 
 func _process(_delta: float) -> void:
 	if cameraAnchor:
 		rotation = cameraAnchor.rotation
 
+func set_difficulty( newDifficulty : int ):
+	difficulty = newDifficulty
+	ui.set_difficulty_indicator( difficulty )
+	markerPoint.material_override = MARKER_MAT.get( difficulty )
+	markerLine.material_override = MARKER_MAT.get( difficulty )
+
 func _mouse_entered_area() -> void:
-	print("entered")
 	is_mouse_inside = true
 	# Notify the viewport that the mouse is now hovering it.
 	node_viewport.notification(NOTIFICATION_VP_MOUSE_ENTER)
+	markerHovered.emit( true, id )
 
 func _mouse_exited_area() -> void:
-	print("exited")
 	# Notify the viewport that the mouse is no longer hovering it.
 	node_viewport.notification(NOTIFICATION_VP_MOUSE_EXIT)
 	is_mouse_inside = false
+	markerHovered.emit( false, id )
 
 func _mouse_input_event(_camera: Camera3D, input_event: InputEvent, event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	print("input")
 	# Get mesh size to detect edges and make conversions. This code only supports PlaneMesh and QuadMesh.
 	var quad_mesh_size: Vector2 = node_quad.mesh.size
 

@@ -24,6 +24,10 @@ var gps_provider = null
 var has_first_fix := false
 var debug_label: Label
 
+var boardMarkers : Dictionary[ int, BoardMarker ]
+var markerHovered : bool = false
+var hoveredMarkerId : int = 0
+
 func _input( event ):
 	if event is InputEventScreenDrag:
 		if !mouseBlock:
@@ -36,6 +40,8 @@ func _input( event ):
 		is_screen_touched = event.pressed
 		if is_screen_touched:
 			camera_vel = 0.0
+			if !markerHovered:
+				boardMarkers.get(hoveredMarkerId).deselectMarker()
 		mouseBlock = isUISelected
 		print(mouseBlock)
 	
@@ -66,11 +72,16 @@ func _ready() -> void:
 		tiles.set_origin(START_LAT, START_LON)
 		tiles.update_center(Vector3.ZERO)
 	
+	# HOW TO INSTANTIATE A MARKER
 	var marker := load( "res://ScenesAndScripts/board_marker.tscn" )
 	var markerInstance : BoardMarker = marker.instantiate()
-	markerInstance.set_camera_anchor( camera_anchor )
-	markerInstance.position = Vector3(4,0,3)
 	add_child( markerInstance )
+	markerInstance.cameraAnchor = camera_anchor
+	markerInstance.name = "Health Science II"
+	markerInstance.set_difficulty( Globals.EXPERT )
+	markerInstance.position = Vector3(4,0,3)
+	markerInstance.markerHovered.connect( updateHoveredMarkerId )
+	boardMarkers.get_or_add( markerInstance.id, markerInstance )
 	
 	
 func _process( _delta: float ) -> void:
@@ -165,3 +176,7 @@ func _on_orientation_changed( orientation : int ):
 
 func setUISelected( isSelected : bool ):
 	isUISelected = isSelected
+
+func updateHoveredMarkerId( isHovered : bool, id : int ):
+	markerHovered = isHovered
+	hoveredMarkerId = id

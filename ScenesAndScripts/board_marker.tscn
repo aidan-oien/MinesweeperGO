@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://bjpyqr8w0haky"]
 
 [ext_resource type="Script" uid="uid://oy2vn1u88w4q" path="res://ScenesAndScripts/board_marker.gd" id="1_045xw"]
-[ext_resource type="Material" uid="uid://cy6u15y7mqgvw" path="res://marker_material.tres" id="1_wqa5l"]
+[ext_resource type="Material" uid="uid://786bbaehxbno" path="res://markerSelected.tres" id="2_045xw"]
 [ext_resource type="PackedScene" uid="uid://c5lkjotepsxoj" path="res://ScenesAndScripts/board_marker_UI.tscn" id="3_045xw"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_xmkr1"]
-material = ExtResource("1_wqa5l")
+material = ExtResource("2_045xw")
 radius = 0.075
 height = 0.15
 radial_segments = 8
 rings = 4
 
 [sub_resource type="QuadMesh" id="QuadMesh_hwc55"]
-material = ExtResource("1_wqa5l")
+material = ExtResource("2_045xw")
 size = Vector2(0.04, 0.75)
 
 [sub_resource type="QuadMesh" id="QuadMesh_fnwo5"]
@@ -32,8 +32,9 @@ albedo_texture = SubResource("ViewportTexture_wv0mq")
 [sub_resource type="BoxShape3D" id="BoxShape3D_hwc55"]
 size = Vector3(1.36, 2.48, 0.1)
 
-[node name="boardMaker" type="Node3D" unique_id=556395085]
+[node name="boardMaker" type="Node3D" unique_id=556395085 node_paths=PackedStringArray("ui")]
 script = ExtResource("1_045xw")
+ui = NodePath("SubViewport/HBoxContainer2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=175675919]
 mesh = SubResource("SphereMesh_xmkr1")
