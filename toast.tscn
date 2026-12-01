@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://kh15532jg2ng"]
+
+[ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="1_paims"]
+[ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="2_eiy8n"]
+[ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_k6jgw"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=1720630315]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.5
+offset_right = 80.5
+offset_bottom = 60.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 64
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1201167640]
+layout_mode = 2
+texture = ExtResource("1_paims")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1538566546]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=1255632467]
+layout_mode = 2
+texture = ExtResource("2_k6jgw")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1247389764]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer" unique_id=34858937]
+custom_maximum_size = Vector2(210, -1)
+layout_mode = 2
+theme = ExtResource("2_eiy8n")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "[TOAST HERE]"
+horizontal_alignment = 1
+vertical_alignment = 1
