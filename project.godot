@@ -29,6 +29,10 @@ window/handheld/orientation=1
 
 project/assembly_name="MinesweeperGO"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/ToastPlugin/plugin.cfg")
+
 [filesystem]
 
 import/blender/enabled=false
