@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xx4w3wtomvys"
-path="res://.godot/imported/bevel_play_button_pressed.png-518a2a466f8e1efe96b13ba1569a8ed2.ctex"
+uid="uid://c61jy46tlvq4w"
+path="res://.godot/imported/bevel_play_button.png-01603659cff72bc8bf06ccc543e9fd69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ScenesAndScripts/bevel_play_button_pressed.png"
-dest_files=["res://.godot/imported/bevel_play_button_pressed.png-518a2a466f8e1efe96b13ba1569a8ed2.ctex"]
+source_file="res://Assets/bevel_play_button.png"
+dest_files=["res://.godot/imported/bevel_play_button.png-01603659cff72bc8bf06ccc543e9fd69.ctex"]
 
 [params]
 

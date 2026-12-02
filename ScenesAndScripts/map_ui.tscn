@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_py8ng"]
 [ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="5_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://dl5xg8ncc8a7x" path="res://Assets/nearbyPeople_pressed.png" id="6_px6ne"]
-[ext_resource type="Texture2D" uid="uid://c61jy46tlvq4w" path="res://ScenesAndScripts/bevel_play_button.png" id="6_pxjwk"]
+[ext_resource type="Texture2D" uid="uid://c61jy46tlvq4w" path="res://Assets/bevel_play_button.png" id="6_pxjwk"]
 [ext_resource type="Texture2D" uid="uid://di576q0d5foa1" path="res://Assets/leaderboard_press.png" id="8_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="10_xc8ig"]
 

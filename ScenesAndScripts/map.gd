@@ -84,8 +84,8 @@ func _ready() -> void:
 	var markerInstance : BoardMarker = marker.instantiate()
 	add_child( markerInstance )
 	markerInstance.cameraAnchor = camera_anchor
-	markerInstance.name = "Health Science II"
-	markerInstance.set_difficulty( Globals.EXPERT )
+	markerInstance.set_marker_name( "Health Science II" )
+	markerInstance.set_marker_difficulty( Globals.EXPERT )
 	markerInstance.position = Vector3(4,0,3)
 	markerInstance.markerHovered.connect( updateHoveredMarkerId )
 	markerInstance.markerSelected.connect( selectMarker )

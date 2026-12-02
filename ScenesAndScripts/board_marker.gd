@@ -58,11 +58,15 @@ func _process(_delta: float) -> void:
 	if cameraAnchor:
 		rotation = cameraAnchor.rotation
 
-func set_difficulty( newDifficulty : int ):
+func set_marker_difficulty( newDifficulty : int ) -> void:
 	difficulty = newDifficulty
 	ui.set_difficulty_indicator( difficulty )
 	markerPoint.material_override = MARKER_MAT.get( difficulty )
 	markerLine.material_override = MARKER_MAT.get( difficulty )
+
+func set_marker_name( newName : String ) -> void:
+	locationName = newName
+	ui.markerLabel.text = newName
 
 func _mouse_entered_area() -> void:
 	is_mouse_inside = true

@@ -13,12 +13,12 @@ func _ready() -> void:
 	disable_button()
 
 func disable_button():
-	buttonSprite.texture = load("res://ScenesAndScripts/bevel_unavailable_pressed.png")
+	buttonSprite.texture = load("res://Assets/bevel_unavailable_pressed.png")
 	buttonLabel.add_theme_color_override("font_color", "000000")
 	button.disabled = true
 	
 func enable_button():
-	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button.png")
+	buttonSprite.texture = load("res://Assets/bevel_play_button.png")
 	buttonLabel.add_theme_color_override("font_color", "ffffff")
 	button.disabled = false
 
@@ -26,10 +26,10 @@ func _on_button_pressed() -> void:
 	playBoard.emit()
 
 func _on_button_button_up() -> void:
-	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button.png")
+	buttonSprite.texture = load("res://Assets/bevel_play_button.png")
 
 func _on_button_button_down() -> void:
-	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button_pressed.png")
+	buttonSprite.texture = load("res://Assets/bevel_play_button_pressed.png")
 	
 #=======================================
 
