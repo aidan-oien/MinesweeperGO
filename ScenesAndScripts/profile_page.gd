@@ -9,6 +9,8 @@ func _ready() -> void:
 	for difficulty in ["Easy", "Medium", "Hard", "Expert"]:
 		get_node("%"+difficulty+ "_Label").text = difficulty + " - " + str(PlayerData.solved[difficulty])
 		get_node("%"+difficulty+ "_Avg").text = difficulty + " - " + PlayerData.avg_time(difficulty)
+	%Level_Label.text = str(PlayerData.level)
+	%XP_Bar.value = PlayerData.xp
 	%Edit_Name_Button.pressed.connect(edit_name)
 	%Name_Edit.text_submitted.connect(nickname) #idk i didnt know what to call it 
 	%Edit_pfp_Button.pressed.connect(edit_pfp)
