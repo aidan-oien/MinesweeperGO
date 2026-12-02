@@ -232,4 +232,3 @@ func _start_at(lat: float, lon: float) -> void:
 	target_pos = Vector3.ZERO
 	camera_anchor.position = Vector3.ZERO
 	tiles.update_center(Vector3.ZERO)
-
