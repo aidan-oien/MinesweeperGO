@@ -79,7 +79,6 @@ func _ready() -> void:
 	_make_debug_label()
 
 	if OS.get_name() == "Android":
-		_set_debug("Waiting for GPS...")
 		if LocationState.has_fix:
 			_start_at(LocationState.lat, LocationState.lon)
 		_setup_gps()
@@ -232,4 +231,3 @@ func _start_at(lat: float, lon: float) -> void:
 	target_pos = Vector3.ZERO
 	camera_anchor.position = Vector3.ZERO
 	tiles.update_center(Vector3.ZERO)
-
