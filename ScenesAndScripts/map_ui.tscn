@@ -5,11 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_5trew"]
 [ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="2_7er47"]
 [ext_resource type="Texture2D" uid="uid://2dtn6iggh2gs" path="res://Assets/cog.png" id="3_4cch8"]
-[ext_resource type="Texture2D" uid="uid://c4s1bspcadnyr" path="res://Assets/nearbyPeople.png" id="3_bgddt"]
 [ext_resource type="Texture2D" uid="uid://ckj86x665ufem" path="res://Assets/leaderboard.png" id="4_3ny4w"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_py8ng"]
 [ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="5_i4pjc"]
-[ext_resource type="Texture2D" uid="uid://dl5xg8ncc8a7x" path="res://Assets/nearbyPeople_pressed.png" id="6_px6ne"]
 [ext_resource type="Texture2D" uid="uid://c61jy46tlvq4w" path="res://Assets/bevel_play_button.png" id="6_pxjwk"]
 [ext_resource type="Texture2D" uid="uid://di576q0d5foa1" path="res://Assets/leaderboard_press.png" id="8_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="10_xc8ig"]
@@ -218,7 +216,7 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -302.0
+offset_left = -360.0
 offset_top = -200.0
 grow_horizontal = 0
 grow_vertical = 0
@@ -263,6 +261,7 @@ flat = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="bottom/HSplitContainer" unique_id=1808819688]
 layout_mode = 2
+size_flags_vertical = 8
 
 [node name="NinePatchRect" type="NinePatchRect" parent="bottom/HSplitContainer/MarginContainer3" unique_id=1392472717]
 layout_mode = 2
@@ -282,14 +281,6 @@ theme_override_constants/margin_bottom = 8
 [node name="VBoxContainer" type="VBoxContainer" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2" unique_id=1323852201]
 layout_mode = 2
 theme_override_constants/separation = 4
-
-[node name="spotpasses" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=1266119591]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-mouse_filter = 1
-texture_normal = ExtResource("3_bgddt")
-texture_pressed = ExtResource("6_px6ne")
-stretch_mode = 4
 
 [node name="leaderboard" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=800145789]
 custom_minimum_size = Vector2(48, 48)
