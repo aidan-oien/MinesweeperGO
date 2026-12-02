@@ -4,14 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://d0mc18ovw2frs" path="res://Assets/flag.png" id="1_ad7k2"]
 [ext_resource type="Script" uid="uid://2ms0h7mmbygt" path="res://ScenesAndScripts/GenerateBoard.gd" id="2_4h3n8"]
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_nx0e2"]
-[ext_resource type="Texture2D" uid="uid://2dtn6iggh2gs" path="res://Assets/cog.png" id="4_yd3r8"]
 [ext_resource type="StyleBox" uid="uid://cpor7q4pqgonk" path="res://panel_container.tres" id="5_3finx"]
 [ext_resource type="Texture2D" uid="uid://cdo6w5oyqvqa6" path="res://Assets/flag_pressed.png" id="5_bn74a"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="5_nx0e2"]
 [ext_resource type="Texture2D" uid="uid://dlk35a05jbpfx" path="res://Assets/face.png" id="5_yd3r8"]
 [ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="6_hrb5l"]
 [ext_resource type="Texture2D" uid="uid://dxaayniblqr13" path="res://Assets/face_pressed.png" id="10_5tnrx"]
-[ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="12_qj18n"]
+[ext_resource type="Texture2D" uid="uid://so6q3f2yov55" path="res://Assets/button_back.png" id="11_bn74a"]
+[ext_resource type="Texture2D" uid="uid://ux6pornylxn5" path="res://Assets/button_back_pressed.png" id="12_5tnrx"]
 
 [node name="MinesweeperBoard" type="Control" unique_id=408746770]
 layout_mode = 3
@@ -72,7 +72,7 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="Board" type="GridContainer" parent="boardContainer/MarginContainer/MarginContainer" unique_id=1038821625 node_paths=PackedStringArray("flag_button", "face_button", "settings_button", "mine_label", "timer_label", "board_container")]
+[node name="Board" type="GridContainer" parent="boardContainer/MarginContainer/MarginContainer" unique_id=1038821625 node_paths=PackedStringArray("flag_button", "face_button", "back_button", "mine_label", "timer_label", "board_container")]
 layout_mode = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
@@ -80,7 +80,7 @@ columns = 16
 script = ExtResource("2_4h3n8")
 flag_button = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/FlagButton")
 face_button = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/FaceButton")
-settings_button = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/SettingsButton")
+back_button = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/BackButton")
 mine_label = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/MarginContainer2/MarginContainer/MineLabel")
 timer_label = NodePath("../../../../TopBar/MarginContainer/MarginContainer12/HBoxContainer/MarginContainer/MarginContainer/TimerLabel")
 board_container = NodePath("../../..")
@@ -216,11 +216,11 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
-[node name="SettingsButton" type="TextureButton" parent="TopBar/MarginContainer/MarginContainer12/HBoxContainer" unique_id=2147153084]
+[node name="BackButton" type="TextureButton" parent="TopBar/MarginContainer/MarginContainer12/HBoxContainer" unique_id=2147153084]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture_normal = ExtResource("4_yd3r8")
-texture_pressed = ExtResource("12_qj18n")
+texture_normal = ExtResource("11_bn74a")
+texture_pressed = ExtResource("12_5tnrx")
 stretch_mode = 4
 
 [node name="Label" type="Label" parent="." unique_id=39028769]
@@ -230,4 +230,4 @@ offset_bottom = 23.0
 
 [connection signal="pressed" from="TopBar/MarginContainer/MarginContainer12/HBoxContainer/FlagButton" to="boardContainer/MarginContainer/MarginContainer/Board" method="_on_flag_button_pressed"]
 [connection signal="pressed" from="TopBar/MarginContainer/MarginContainer12/HBoxContainer/FaceButton" to="boardContainer/MarginContainer/MarginContainer/Board" method="_on_face_button_pressed"]
-[connection signal="pressed" from="TopBar/MarginContainer/MarginContainer12/HBoxContainer/SettingsButton" to="boardContainer/MarginContainer/MarginContainer/Board" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="TopBar/MarginContainer/MarginContainer12/HBoxContainer/BackButton" to="boardContainer/MarginContainer/MarginContainer/Board" method="_on_settings_button_pressed"]

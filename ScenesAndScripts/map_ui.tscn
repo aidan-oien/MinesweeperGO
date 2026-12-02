@@ -120,6 +120,7 @@ theme_override_constants/margin_left = 12
 
 [node name="Label" type="Label" parent="top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=375812114]
 layout_mode = 2
+theme = ExtResource("5_i4pjc")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "xXx_SealLover_xXx"
@@ -155,11 +156,12 @@ theme_override_constants/separation = 10
 
 [node name="MarginContainer" type="MarginContainer" parent="top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer" unique_id=1352275684]
 layout_mode = 2
-theme_override_constants/margin_top = -12
+theme_override_constants/margin_top = -10
 theme_override_constants/margin_bottom = -20
 
 [node name="Label" type="Label" parent="top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer/MarginContainer" unique_id=1014261122]
 layout_mode = 2
+theme = ExtResource("5_i4pjc")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 8
@@ -169,11 +171,12 @@ horizontal_alignment = 1
 [node name="MarginContainer2" type="MarginContainer" parent="top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer" unique_id=710233303]
 layout_mode = 2
 theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = -6
+theme_override_constants/margin_top = -2
 theme_override_constants/margin_bottom = -10
 
 [node name="Label2" type="Label" parent="top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer/MarginContainer2" unique_id=126475774]
 layout_mode = 2
+theme = ExtResource("5_i4pjc")
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "67"

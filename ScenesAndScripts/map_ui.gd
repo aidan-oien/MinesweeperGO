@@ -9,6 +9,9 @@ extends Control
 @onready var leaderboard_button: TextureButton = $bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer/leaderboard
 @onready var settings_button: TextureButton = $bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer/settings
 
+@onready var label: Label = $top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer/MarginContainer/Label
+@onready var label_2: Label = $top/HBoxContainer/MarginContainer2/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/MarginContainer2/VBoxContainer/MarginContainer2/Label2
+
 const SETTINGS_SCENE := "res://ScenesAndScripts/settings.tscn"
 const LEADERBOARD_SCENE := "res://ScenesAndScripts/leaderboard.tscn"
 
@@ -16,6 +19,8 @@ signal isUISelected( isSelected : bool )
 signal playBoard
 
 func _ready() -> void:
+	label.add_theme_color_override("font_color","#ff0000")
+	label_2.add_theme_color_override("font_color","#ff0000")
 	disable_button()
 	leaderboard_button.pressed.connect(_on_leaderboard_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
