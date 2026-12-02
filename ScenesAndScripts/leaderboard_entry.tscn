@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="1_bn5lm"]
 [ext_resource type="Texture2D" uid="uid://b10uqnffryyxx" path="res://Assets/placeholder_image.png" id="1_rqmqv"]
+[ext_resource type="Script" uid="uid://wmftpdg653mt" path="res://ScenesAndScripts/leaderboard_entry.gd" id="1_rtijv"]
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_rtijv"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_mo2v4"]
 
@@ -13,6 +14,7 @@ grow_horizontal = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
+script = ExtResource("1_rtijv")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=677588057]
 layout_mode = 2

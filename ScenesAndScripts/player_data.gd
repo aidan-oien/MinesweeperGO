@@ -111,3 +111,13 @@ func avg_time(difficulty: String) -> String:
 		return "0:00"
 	var avg := int(total_time[difficulty]/solved[difficulty])
 	return "%d:%02d" % [avg / 60, avg%60]
+
+func total_solved() -> int:
+	var total := 0
+	for difficulty in solved:
+		total += solved[difficulty]
+	return total
+
+# 1 lvl per 5 boards
+func get_level() -> int:
+	return 1 + total_solved() / 5
