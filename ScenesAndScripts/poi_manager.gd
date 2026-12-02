@@ -1,6 +1,7 @@
 class_name PoiManager
 extends Node3D
 
+@export var map: Map
 @export var tiles: TileManager
 @export var marker_scene: PackedScene
 
@@ -170,8 +171,14 @@ func _spawn_marker(el: Dictionary) -> bool:
 	else:
 		return false
 
-	var m := marker_scene.instantiate() as Node3D
+	var m : BoardMarker = marker_scene.instantiate()
 	add_child(m)
+	m.cameraAnchor = map.camera_anchor
+	m.set_marker_name( tags["name"] )
+	m.set_marker_difficulty( Globals.EXPERT )
+	m.markerHovered.connect( map.updateHoveredMarkerId )
+	m.markerSelected.connect( map.selectMarker )
+	map.boardMarkers.get_or_add( m.id, m )
 	m.position = tiles.latlon_to_world(lat, lon)
 	m.set_meta("osm_key", key)
 	m.set_meta("poi_name", tags["name"])

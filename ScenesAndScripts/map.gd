@@ -1,3 +1,4 @@
+class_name Map
 extends Node3D
 
 # lat: 28.6024, lon: -81.2001 for UCF. these consts r just 4 debugging
@@ -80,20 +81,8 @@ func _ready() -> void:
 		testMesh.visible = false
 		tiles.set_origin(START_LAT, START_LON)
 		tiles.update_center(Vector3.ZERO)
-	
-	# HOW TO INSTANTIATE A MARKER
-	var marker := load( "res://ScenesAndScripts/board_marker.tscn" )
-	var markerInstance : BoardMarker = marker.instantiate()
-	add_child( markerInstance )
-	markerInstance.cameraAnchor = camera_anchor
-	markerInstance.set_marker_name( "Health Science II" )
-	markerInstance.set_marker_difficulty( Globals.EXPERT )
-	markerInstance.position = Vector3(4,0,3)
-	markerInstance.markerHovered.connect( updateHoveredMarkerId )
-	markerInstance.markerSelected.connect( selectMarker )
-	boardMarkers.get_or_add( markerInstance.id, markerInstance )
-	
-	
+
+
 func _process( _delta: float ) -> void:
 	# PC-only stand-in for GPS. Movement is relative to where the camera faces.
 	if not OS.has_feature("android"):
@@ -195,6 +184,8 @@ func updateHoveredMarkerId( isHovered : bool, id : int ):
 	hoveredMarkerId = id
 
 func selectMarker():
+	if selectedMarkerId != -1:
+		switchMarker()
 	if selectedMarkerId == -1:
 		selectedMarkerId = hoveredMarkerId
 		map_ui.enable_button()
@@ -207,7 +198,7 @@ func selectMarker():
 
 func deselectMarker():
 	if selectedMarkerId != -1:
-		boardMarkers.get(hoveredMarkerId).deselectMarker()
+		boardMarkers.get(selectedMarkerId).deselectMarker()
 		map_ui.disable_button()
 		var camera_anchor_tween : Tween = create_tween()
 		camera_anchor_tween.tween_property( camera_anchor, "position", player.position, 0.4 ).set_trans(Tween.TRANS_SINE)
@@ -217,7 +208,13 @@ func deselectMarker():
 		camera_zoom_tween.play()
 		await camera_anchor_tween.finished
 		selectedMarkerId = -1
-	
+
+func switchMarker():
+		boardMarkers.get(selectedMarkerId).deselectMarker()
+		selectedMarkerId = hoveredMarkerId
+		var camera_anchor_tween : Tween = create_tween()
+		camera_anchor_tween.tween_property( camera_anchor, "position", boardMarkers.get(selectedMarkerId).position + Vector3(0,1.5,0), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_anchor_tween.play()
 
 func startGame():
 	pass

@@ -180,7 +180,8 @@ mesh = SubResource("PlaneMesh_fnwo5")
 [node name="Tiles" type="Node3D" parent="." unique_id=1061361531]
 script = ExtResource("5_1fk8k")
 
-[node name="PointsOfInterest" type="Node3D" parent="." unique_id=680315419 node_paths=PackedStringArray("tiles")]
+[node name="PointsOfInterest" type="Node3D" parent="." unique_id=680315419 node_paths=PackedStringArray("map", "tiles")]
 script = ExtResource("6_13xtt")
+map = NodePath("..")
 tiles = NodePath("../Tiles")
 marker_scene = ExtResource("5_urblq")
