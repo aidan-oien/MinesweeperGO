@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ua4oy760jv2k"]
+[gd_scene format=3 uid="uid://k1c4ete72pot"]
 
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="1_1q1b1"]
 [ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="1_18lhw"]
@@ -126,11 +126,10 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "xXx_SealLover_xXx"
 
-[node name="Name_Edit" type="LineEdit" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/Name_Label" unique_id=2037268468]
+[node name="Name_Edit" type="LineEdit" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2037268468]
 unique_name_in_owner = true
-layout_mode = 0
-offset_right = 149.2271
-offset_bottom = 31.0
+layout_mode = 2
+size_flags_horizontal = 3
 flat = true
 
 [node name="Edit_Name_Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=681981036]

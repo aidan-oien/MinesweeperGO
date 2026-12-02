@@ -21,6 +21,9 @@ signal playBoard
 func _ready() -> void:
 	label.add_theme_color_override("font_color","#ff0000")
 	label_2.add_theme_color_override("font_color","#ff0000")
+	%leaderboard.pressed.connect(leaderboard_pressed)
+	%settings.pressed.connect(settings_pressed)
+
 	disable_button()
 	leaderboard_button.pressed.connect(_on_leaderboard_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
@@ -69,3 +72,9 @@ func _on_h_box_container_mouse_entered() -> void:
 
 func _on_h_box_container_mouse_exited() -> void:
 	isUISelected.emit( false )
+	
+func leaderboard_pressed() -> void:
+	get_tree().change_scene_to_file("res://ScenesAndScripts/leaderboard.tscn")
+
+func settings_pressed() -> void:
+	get_tree().change_scene_to_file("res://ScenesAndScripts/settings.tscn")
