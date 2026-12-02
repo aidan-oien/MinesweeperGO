@@ -140,3 +140,13 @@ func leaderboard() -> Dictionary:
 	for difficulty in solved:
 		total += solved [difficulty]
 	return {"name": player_name, "pfp": pfp, "level": level, "cleared": total, "boards": leader_boards}
+	
+func total_solved() -> int:
+	var total := 0
+	for difficulty in solved:
+		total += solved[difficulty]
+	return total
+
+# 1 lvl per 5 boards
+func get_level() -> int:
+	return 1 + total_solved() / 5

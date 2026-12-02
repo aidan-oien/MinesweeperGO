@@ -197,7 +197,7 @@ func _error_text(body: PackedByteArray) -> String:
 
 func bad_hash( nameStr : String ) -> int:
 	var seedInt : int = 0
-	for i in nameStr.to_ascii_buffer():
+	for i in nameStr.to_utf16_buffer():
 		seedInt *= 10
 		seedInt += i
 	return seedInt

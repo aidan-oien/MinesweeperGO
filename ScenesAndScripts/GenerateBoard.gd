@@ -127,7 +127,7 @@ func _input( event ):
 func _ready() -> void:
 	rng = RandomNumberGenerator.new()
 	var seedInt : int = 0
-	for i in SEED.to_ascii_buffer():
+	for i in SEED.to_utf16_buffer():
 		seedInt *= 10
 		seedInt += i
 	rng.seed = seedInt # location will be here later

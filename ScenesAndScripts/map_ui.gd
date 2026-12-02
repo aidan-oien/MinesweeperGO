@@ -1,16 +1,24 @@
 class_name mapUI
 extends Control
+
 @onready var button: Button = $bottom/HSplitContainer/MarginContainer/Button
 
 @onready var buttonSprite: NinePatchRect = $bottom/HSplitContainer/MarginContainer/NinePatchRect2
 @onready var buttonLabel: Label = $bottom/HSplitContainer/MarginContainer/Label
 
+@onready var leaderboard_button: TextureButton = $bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer/leaderboard
+@onready var settings_button: TextureButton = $bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer/settings
+
+const SETTINGS_SCENE := "res://ScenesAndScripts/settings.tscn"
+const LEADERBOARD_SCENE := "res://ScenesAndScripts/leaderboard.tscn"
 
 signal isUISelected( isSelected : bool )
 signal playBoard
 
 func _ready() -> void:
 	disable_button()
+	leaderboard_button.pressed.connect(_on_leaderboard_pressed)
+	settings_button.pressed.connect(_on_settings_pressed)
 
 func disable_button():
 	buttonSprite.texture = load("res://Assets/bevel_unavailable_pressed.png")
@@ -30,7 +38,13 @@ func _on_button_button_up() -> void:
 
 func _on_button_button_down() -> void:
 	buttonSprite.texture = load("res://Assets/bevel_play_button_pressed.png")
-	
+
+func _on_leaderboard_pressed() -> void:
+	get_tree().change_scene_to_file(LEADERBOARD_SCENE)
+
+func _on_settings_pressed() -> void:
+	get_tree().change_scene_to_file(SETTINGS_SCENE)
+
 #=======================================
 
 func _on_button_mouse_entered() -> void:

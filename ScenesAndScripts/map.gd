@@ -54,6 +54,9 @@ func _input( event ):
 		#print(mouseBlock)
 	
 func _ready() -> void:
+	
+	camera_angle.rotation.x = deg_to_rad(-25.0)
+	
 	Orientation.orientation_changed.connect( _on_orientation_changed )
 	
 	map_ui.isUISelected.connect( setUISelected )
