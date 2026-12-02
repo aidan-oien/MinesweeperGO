@@ -12,6 +12,7 @@ func _ready() -> void:
 	%Edit_Name_Button.pressed.connect(edit_name)
 	%Name_Edit.text_submitted.connect(nickname) #idk i didnt know what to call it 
 	%Edit_pfp_Button.pressed.connect(edit_pfp)
+	%Back_Button.pressed.connect(back)
 	%FileDialog.file_selected.connect(pfp_chosen)#idk
 	
 func edit_name() -> void:
@@ -37,3 +38,6 @@ func pfp_chosen(path: String) -> void:
 		return
 	PlayerData.save_image(image)
 	%pfp.texture = PlayerData.pfp
+	
+func back () -> void: 
+	get_tree().change_scene_to_file("res://ScenesAndScripts/settings.tscn")

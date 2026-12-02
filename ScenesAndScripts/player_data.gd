@@ -11,6 +11,10 @@ var pfp: Texture2D
 var player_name := "Player"
 var solved := {"Easy": 0, "Medium": 0, "Hard": 0, "Expert": 0}
 var total_time:= {"Easy": 0.0, "Medium": 0.0, "Hard": 0.0, "Expert": 0.0}
+var xp := 0
+var level:= 1
+var leader_boards := {}#get it? leaderBOARDS XD XD XD
+var xp_gained := {"Easy": 10, "Medium": 25, "Hard": 50, "Expert": 100} 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -85,6 +89,11 @@ func save_stats() -> void:
 	config_file.set_value("player", "player_name", player_name)
 	config_file.set_value("player", "solved", solved)
 	config_file.set_value("player", "total_time", total_time)
+	#xp stuff
+	config_file.set_value("player", "xp", xp)
+	config_file.set_value("player", "level", level)
+	config_file.set_value("player", "leader_boards", leader_boards)
+
 	config_file.save("user://player.cfg")
 
 func load_stats() -> void:
@@ -93,6 +102,10 @@ func load_stats() -> void:
 	player_name = config_file.get_value("player", "player_name", player_name)
 	solved = config_file.get_value("player", "solved", solved)
 	total_time = config_file.get_value("player", "total_time", total_time)
+	#xp stuff
+	xp = config_file.get_value("player", "xp", xp)
+	level = config_file.get_value("player", "level", level)
+	leader_boards = config_file.get_value("player", "leader_boards", leader_boards)
 
 func change_name(text: String) -> void:
 	player_name = text.strip_edges()
@@ -101,13 +114,28 @@ func change_name(text: String) -> void:
 #highkey wont know if this will work so uhhh :D
 #to track it'll just be PlayerData.board_solved(difficulty(string), time(float)) time should be seconds btw
 # difficulties btw: var solved := {"Easy": 0, "Medium": 0, "Hard": 0, "Expert": 0}
-func board_solved (difficulty: String, time:float) -> void:
+func board_solved (boards: String, difficulty: String, time:float) -> void:
 	solved[difficulty] += 1
 	total_time[difficulty] += time
+	if not leader_boards.has(boards) or time < leader_boards[boards]["best"]:
+		leader_boards[boards] = {"difficulty": difficulty, "best": time}
+	xp_added(xp_gained[difficulty])
 	save_stats()
+func xp_added(amount: int) -> void:
+	xp += amount
+	#keep while not if
+	while xp >= 100: #yeah im not making an equation that grows expenantionally but not in a crazy way
+		xp -= 100
+		level += 1
 
 func avg_time(difficulty: String) -> String:
 	if solved[difficulty] == 0:
 		return "0:00"
 	var avg := int(total_time[difficulty]/solved[difficulty])
 	return "%d:%02d" % [avg / 60, avg%60]
+
+func leaderboard() -> Dictionary:
+	var total := 0
+	for difficulty in solved:
+		total += solved [difficulty]
+	return {"name": player_name, "pfp": pfp, "level": level, "cleared": total, "boards": leader_boards}
