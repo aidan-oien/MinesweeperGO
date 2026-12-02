@@ -12,7 +12,7 @@ const MAX_ACCURACY_M := 50.0
 @export var tiles: TileManager
 @export var player: Node3D
 @export var testMesh: MeshInstance3D
-@export var map_ui: Control
+@export var map_ui: mapUI
 
 var isUISelected : bool
 var mouseBlock : bool
@@ -27,6 +27,7 @@ var debug_label: Label
 var boardMarkers : Dictionary[ int, BoardMarker ]
 var markerHovered : bool = false
 var hoveredMarkerId : int = 0
+var selectedMarkerId : int = 0
 
 var dragging : bool = false
 
@@ -44,8 +45,8 @@ func _input( event ):
 		if is_screen_touched:
 			camera_vel = 0.0
 		else:
-			if !markerHovered and !dragging:
-				boardMarkers.get(hoveredMarkerId).deselectMarker()
+			if !markerHovered and !dragging and !mouseBlock:
+				deselectMarker()
 			dragging = false
 		mouseBlock = isUISelected
 		print(mouseBlock)
@@ -54,6 +55,7 @@ func _ready() -> void:
 	Orientation.orientation_changed.connect( _on_orientation_changed )
 	
 	map_ui.isUISelected.connect( setUISelected )
+	map_ui.playBoard.connect( startGame )
 	
 	var missing := PackedStringArray()
 	if camera_anchor == null: missing.append("camera_anchor")
@@ -86,6 +88,7 @@ func _ready() -> void:
 	markerInstance.set_difficulty( Globals.EXPERT )
 	markerInstance.position = Vector3(4,0,3)
 	markerInstance.markerHovered.connect( updateHoveredMarkerId )
+	markerInstance.markerSelected.connect( selectMarker )
 	boardMarkers.get_or_add( markerInstance.id, markerInstance )
 	
 	
@@ -185,3 +188,15 @@ func setUISelected( isSelected : bool ):
 func updateHoveredMarkerId( isHovered : bool, id : int ):
 	markerHovered = isHovered
 	hoveredMarkerId = id
+
+func selectMarker():
+	selectedMarkerId = hoveredMarkerId
+	map_ui.enable_button()
+
+func deselectMarker():
+	selectedMarkerId = 0
+	boardMarkers.get(hoveredMarkerId).deselectMarker()
+	map_ui.disable_button()
+
+func startGame():
+	pass

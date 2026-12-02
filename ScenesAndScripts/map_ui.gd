@@ -1,11 +1,36 @@
+class_name mapUI
 extends Control
 @onready var button: Button = $bottom/HSplitContainer/MarginContainer/Button
 
+@onready var buttonSprite: NinePatchRect = $bottom/HSplitContainer/MarginContainer/NinePatchRect2
+@onready var buttonLabel: Label = $bottom/HSplitContainer/MarginContainer/Label
+
+
 signal isUISelected( isSelected : bool )
+signal playBoard
+
+func _ready() -> void:
+	disable_button()
+
+func disable_button():
+	buttonSprite.texture = load("res://ScenesAndScripts/bevel_unavailable_pressed.png")
+	buttonLabel.add_theme_color_override("font_color", "000000")
+	button.disabled = true
+	
+func enable_button():
+	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button.png")
+	buttonLabel.add_theme_color_override("font_color", "ffffff")
+	button.disabled = false
 
 func _on_button_pressed() -> void:
-	print("I have been pressed")
+	playBoard.emit()
 
+func _on_button_button_up() -> void:
+	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button.png")
+
+func _on_button_button_down() -> void:
+	buttonSprite.texture = load("res://ScenesAndScripts/bevel_play_button_pressed.png")
+	
 #=======================================
 
 func _on_button_mouse_entered() -> void:

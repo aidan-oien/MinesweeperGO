@@ -17,6 +17,7 @@ var MARKER_MAT : Dictionary = {
 @onready var markerPoint: MeshInstance3D = $MeshInstance3D
 @onready var markerLine: MeshInstance3D = $MeshInstance3D2
 
+signal markerSelected
 
 static var nextID : int = 0
 var id : int
@@ -46,6 +47,7 @@ func _ready() -> void:
 func selectMarker():
 	markerPoint.material_override = MARKER_MAT.get( 3 )
 	markerLine.material_override = MARKER_MAT.get( 3 )
+	markerSelected.emit()
 	
 func deselectMarker():
 	ui.deselect()

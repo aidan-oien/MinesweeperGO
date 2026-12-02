@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_py8ng"]
 [ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="5_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://dl5xg8ncc8a7x" path="res://Assets/nearbyPeople_pressed.png" id="6_px6ne"]
+[ext_resource type="Texture2D" uid="uid://c61jy46tlvq4w" path="res://ScenesAndScripts/bevel_play_button.png" id="6_pxjwk"]
 [ext_resource type="Texture2D" uid="uid://di576q0d5foa1" path="res://Assets/leaderboard_press.png" id="8_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="10_xc8ig"]
 
@@ -238,15 +239,11 @@ theme_override_constants/margin_right = 16
 
 [node name="NinePatchRect2" type="NinePatchRect" parent="bottom/HSplitContainer/MarginContainer" unique_id=139056224]
 layout_mode = 2
-texture = ExtResource("2_7er47")
+texture = ExtResource("6_pxjwk")
 patch_margin_left = 5
 patch_margin_top = 5
 patch_margin_right = 5
 patch_margin_bottom = 5
-
-[node name="ColorRect" type="ColorRect" parent="bottom/HSplitContainer/MarginContainer" unique_id=1129601729]
-layout_mode = 2
-color = Color(0, 1, 1, 0.5882353)
 
 [node name="Label" type="Label" parent="bottom/HSplitContainer/MarginContainer" unique_id=921120161]
 layout_mode = 2
@@ -312,6 +309,8 @@ stretch_mode = 4
 
 [connection signal="mouse_entered" from="top/HBoxContainer" to="." method="_on_h_box_container_mouse_entered"]
 [connection signal="mouse_exited" from="top/HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
+[connection signal="button_down" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_button_up"]
 [connection signal="mouse_entered" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_mouse_entered"]
 [connection signal="mouse_exited" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_mouse_exited"]
 [connection signal="pressed" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_pressed"]
