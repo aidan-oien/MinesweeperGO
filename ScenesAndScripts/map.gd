@@ -26,8 +26,8 @@ var debug_label: Label
 
 var boardMarkers : Dictionary[ int, BoardMarker ]
 var markerHovered : bool = false
-var hoveredMarkerId : int = 0
-var selectedMarkerId : int = 0
+var hoveredMarkerId : int = -1
+var selectedMarkerId : int = -1
 
 var dragging : bool = false
 
@@ -35,21 +35,21 @@ func _input( event ):
 	if event is InputEventScreenDrag:
 		if !mouseBlock:
 			dragging = true
-			print(event.relative.x)
+			#print(event.relative.x)
 			camera_anchor.rotation.y -= event.relative.x / 200
 			camera_vel = event.relative.x
 			if camera_vel <= 1.0 and camera_vel >= -1.0:
 				camera_vel = 0
 	if event is InputEventScreenTouch:
+		mouseBlock = isUISelected
 		is_screen_touched = event.pressed
-		if is_screen_touched:
+		if is_screen_touched and !mouseBlock:
 			camera_vel = 0.0
 		else:
 			if !markerHovered and !dragging and !mouseBlock:
 				deselectMarker()
 			dragging = false
-		mouseBlock = isUISelected
-		print(mouseBlock)
+		#print(mouseBlock)
 	
 func _ready() -> void:
 	Orientation.orientation_changed.connect( _on_orientation_changed )
@@ -100,11 +100,12 @@ func _process( _delta: float ) -> void:
 		target_pos += move * DEBUG_SPEED * _delta
 		
 	player.position = player.position.lerp(target_pos, 1.0 - exp(-8.0 * _delta))
-	camera_anchor.position = player.position
+	if selectedMarkerId == -1:
+		camera_anchor.position = player.position
 	tiles.update_center(player.position)
 	
 func _physics_process( _delta: float ) -> void:
-	if camera_vel != 0 and !is_screen_touched:
+	if camera_vel != 0:
 		camera_anchor.rotation.y -= camera_vel / 200
 		camera_vel = lerp( camera_vel, 0.0, 0.025)
 		#if ((int) ( camera_vel * 100 )) / 100.0 == 0:
@@ -152,7 +153,8 @@ func _on_location(data: Dictionary) -> void:
 		tiles.set_origin(lat, lon)
 		player.position = Vector3.ZERO
 		target_pos = Vector3.ZERO
-		camera_anchor.position = Vector3.ZERO
+		if selectedMarkerId == -1:
+			camera_anchor.position = Vector3.ZERO
 		tiles.update_center(Vector3.ZERO)
 	else:
 		target_pos = tiles.latlon_to_world(lat, lon)
@@ -190,13 +192,29 @@ func updateHoveredMarkerId( isHovered : bool, id : int ):
 	hoveredMarkerId = id
 
 func selectMarker():
-	selectedMarkerId = hoveredMarkerId
-	map_ui.enable_button()
+	if selectedMarkerId == -1:
+		selectedMarkerId = hoveredMarkerId
+		map_ui.enable_button()
+		var camera_anchor_tween : Tween = create_tween()
+		camera_anchor_tween.tween_property( camera_anchor, "position", boardMarkers.get(selectedMarkerId).position + Vector3(0,1.5,0), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_anchor_tween.play()
+		var camera_zoom_tween : Tween = create_tween()
+		camera_zoom_tween.tween_property( camera, "position", Vector3(0,0,5), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_zoom_tween.play()
 
 func deselectMarker():
-	selectedMarkerId = 0
-	boardMarkers.get(hoveredMarkerId).deselectMarker()
-	map_ui.disable_button()
+	if selectedMarkerId != -1:
+		boardMarkers.get(hoveredMarkerId).deselectMarker()
+		map_ui.disable_button()
+		var camera_anchor_tween : Tween = create_tween()
+		camera_anchor_tween.tween_property( camera_anchor, "position", player.position, 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_anchor_tween.play()
+		var camera_zoom_tween : Tween = create_tween()
+		camera_zoom_tween.tween_property( camera, "position", Vector3(0,0,13), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_zoom_tween.play()
+		await camera_anchor_tween.finished
+		selectedMarkerId = -1
+	
 
 func startGame():
 	pass
