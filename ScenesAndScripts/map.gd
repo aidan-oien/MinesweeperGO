@@ -7,9 +7,16 @@ const DEBUG_SPEED := 0.5
 const MAX_ACCURACY_M := 50.0 
 
 @export var camera_anchor: Marker3D
+@export var camera_angle: Marker3D
+@export var camera : Camera3D
 @export var tiles: TileManager
 @export var player: Node3D
+@export var testMesh: MeshInstance3D
+@export var map_ui: mapUI
+@export var pois: PoiManager
 
+var isUISelected : bool
+var mouseBlock : bool
 var is_screen_touched := false
 var camera_vel := 0.0
 var target_pos := Vector3.ZERO
@@ -18,23 +25,44 @@ var gps_provider = null
 var has_first_fix := false
 var debug_label: Label
 
+var boardMarkers : Dictionary[ int, BoardMarker ]
+var markerHovered : bool = false
+var hoveredMarkerId : int = -1
+var selectedMarkerId : int = -1
+
+var dragging : bool = false
+
 func _input( event ):
 	if event is InputEventScreenDrag:
-		print(event.relative.x)
-		camera_anchor.rotation.y -= event.relative.x / 200
-		camera_vel = event.relative.x
-		if camera_vel <= 1.0 and camera_vel >= -1.0:
-			camera_vel = 0
-	elif event is InputEventScreenTouch:
+		if !mouseBlock:
+			dragging = true
+			#print(event.relative.x)
+			camera_anchor.rotation.y -= event.relative.x / 200
+			camera_vel = event.relative.x
+			if camera_vel <= 1.0 and camera_vel >= -1.0:
+				camera_vel = 0
+	if event is InputEventScreenTouch:
+		mouseBlock = isUISelected
 		is_screen_touched = event.pressed
-		if is_screen_touched:
+		if is_screen_touched and !mouseBlock:
 			camera_vel = 0.0
+		else:
+			if !markerHovered and !dragging and !mouseBlock:
+				deselectMarker()
+			dragging = false
+		#print(mouseBlock)
 	
 func _ready() -> void:
+	Orientation.orientation_changed.connect( _on_orientation_changed )
+	
+	map_ui.isUISelected.connect( setUISelected )
+	map_ui.playBoard.connect( startGame )
+	
 	var missing := PackedStringArray()
 	if camera_anchor == null: missing.append("camera_anchor")
 	if tiles == null: missing.append("tiles")
 	if player == null: missing.append("player")
+	if pois == null: missing.append("pois")
 	if not missing.is_empty():
 		push_error("Not assigned in Inspector: " + ", ".join(missing))
 		set_process(false)
@@ -45,12 +73,26 @@ func _ready() -> void:
 	_make_debug_label()
 
 	if OS.get_name() == "Android":
-		_set_debug("Waiting for GPS")
+		#_set_debug("Waiting for GPS")
 		_setup_gps()
 	else:
 		# PC: start at the debug location and use the arrow keys.
+		testMesh.visible = false
 		tiles.set_origin(START_LAT, START_LON)
 		tiles.update_center(Vector3.ZERO)
+	
+	# HOW TO INSTANTIATE A MARKER
+	var marker := load( "res://ScenesAndScripts/board_marker.tscn" )
+	var markerInstance : BoardMarker = marker.instantiate()
+	add_child( markerInstance )
+	markerInstance.cameraAnchor = camera_anchor
+	markerInstance.set_marker_name( "Health Science II" )
+	markerInstance.set_marker_difficulty( Globals.EXPERT )
+	markerInstance.position = Vector3(4,0,3)
+	markerInstance.markerHovered.connect( updateHoveredMarkerId )
+	markerInstance.markerSelected.connect( selectMarker )
+	boardMarkers.get_or_add( markerInstance.id, markerInstance )
+	
 	
 func _process( _delta: float ) -> void:
 	# PC-only stand-in for GPS. Movement is relative to where the camera faces.
@@ -60,11 +102,13 @@ func _process( _delta: float ) -> void:
 		target_pos += move * DEBUG_SPEED * _delta
 		
 	player.position = player.position.lerp(target_pos, 1.0 - exp(-8.0 * _delta))
-	camera_anchor.position = player.position
+	if selectedMarkerId == -1:
+		camera_anchor.position = player.position
 	tiles.update_center(player.position)
+	pois.update_center(player.position)
 	
 func _physics_process( _delta: float ) -> void:
-	if camera_vel != 0 and !is_screen_touched:
+	if camera_vel != 0:
 		camera_anchor.rotation.y -= camera_vel / 200
 		camera_vel = lerp( camera_vel, 0.0, 0.025)
 		#if ((int) ( camera_vel * 100 )) / 100.0 == 0:
@@ -97,10 +141,11 @@ func _enable_gps() -> void:
 	gps_provider.StartListening()
 
 func _on_location(data: Dictionary) -> void:
+	testMesh.visible = false
 	var lat := float(data.get("latitude", 0.0))
 	var lon := float(data.get("longitude", 0.0))
 	var acc := float(data.get("accuracy", 9999.0))
-	_set_debug("lat %.5f\nlon %.5f\nacc %.0f m" % [lat, lon, acc])
+	#_set_debug("lat %.5f\nlon %.5f\nacc %.0f m" % [lat, lon, acc])
 
 	if acc > MAX_ACCURACY_M:
 		return
@@ -111,7 +156,8 @@ func _on_location(data: Dictionary) -> void:
 		tiles.set_origin(lat, lon)
 		player.position = Vector3.ZERO
 		target_pos = Vector3.ZERO
-		camera_anchor.position = Vector3.ZERO
+		if selectedMarkerId == -1:
+			camera_anchor.position = Vector3.ZERO
 		tiles.update_center(Vector3.ZERO)
 	else:
 		target_pos = tiles.latlon_to_world(lat, lon)
@@ -130,3 +176,48 @@ func _make_debug_label() -> void:
 func _set_debug(text: String) -> void:
 	if debug_label:
 		debug_label.text = text
+
+func _on_orientation_changed( orientation : int ):
+	if orientation == Orientation.PORTRAIT:
+		#camera.position.z = 13.0
+		camera.fov = 75
+		camera_angle.rotation.x = deg_to_rad(-25.0)
+	else:
+		#camera.position.z = 8.0
+		camera.fov = 50
+		camera_angle.rotation.x = deg_to_rad(-20.0)
+
+func setUISelected( isSelected : bool ):
+	isUISelected = isSelected
+
+func updateHoveredMarkerId( isHovered : bool, id : int ):
+	markerHovered = isHovered
+	hoveredMarkerId = id
+
+func selectMarker():
+	if selectedMarkerId == -1:
+		selectedMarkerId = hoveredMarkerId
+		map_ui.enable_button()
+		var camera_anchor_tween : Tween = create_tween()
+		camera_anchor_tween.tween_property( camera_anchor, "position", boardMarkers.get(selectedMarkerId).position + Vector3(0,1.5,0), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_anchor_tween.play()
+		var camera_zoom_tween : Tween = create_tween()
+		camera_zoom_tween.tween_property( camera, "position", Vector3(0,0,5), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_zoom_tween.play()
+
+func deselectMarker():
+	if selectedMarkerId != -1:
+		boardMarkers.get(hoveredMarkerId).deselectMarker()
+		map_ui.disable_button()
+		var camera_anchor_tween : Tween = create_tween()
+		camera_anchor_tween.tween_property( camera_anchor, "position", player.position, 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_anchor_tween.play()
+		var camera_zoom_tween : Tween = create_tween()
+		camera_zoom_tween.tween_property( camera, "position", Vector3(0,0,13), 0.4 ).set_trans(Tween.TRANS_SINE)
+		camera_zoom_tween.play()
+		await camera_anchor_tween.finished
+		selectedMarkerId = -1
+	
+
+func startGame():
+	pass

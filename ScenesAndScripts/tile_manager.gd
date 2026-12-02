@@ -150,3 +150,14 @@ func _apply(key: Vector2i, img: Image) -> void:
 	var mat: StandardMaterial3D = _tiles[key].material_override
 	mat.albedo_texture = ImageTexture.create_from_image(img)
 	mat.albedo_color = Color.WHITE
+
+func has_origin() -> bool:
+	return _origin_set
+
+func world_to_latlon(p: Vector3) -> Array:
+	var tx := _origin_x + p.x / _units_per_tile
+	var ty := _origin_y + p.z / _units_per_tile
+	var n := pow(2.0, ZOOM)
+	var lon := tx / n * 360.0 - 180.0
+	var lat := rad_to_deg(atan(sinh(PI * (1.0 - 2.0 * ty / n))))
+	return [lat, lon]

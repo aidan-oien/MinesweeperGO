@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxbl6wt6oc56a"]
+
+[resource]
+shading_mode = 0
+albedo_color = Color(1, 0.5882353, 0, 1)
+heightmap_scale = 15.182

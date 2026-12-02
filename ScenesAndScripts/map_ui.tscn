@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://dt5ygslnv6e2d"]
 
 [ext_resource type="Texture2D" uid="uid://b10uqnffryyxx" path="res://Assets/placeholder_image.png" id="1_bgddt"]
+[ext_resource type="Script" uid="uid://nnl3x7r5t4pa" path="res://ScenesAndScripts/map_ui.gd" id="1_xc8ig"]
 [ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="2_5trew"]
 [ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="2_7er47"]
 [ext_resource type="Texture2D" uid="uid://2dtn6iggh2gs" path="res://Assets/cog.png" id="3_4cch8"]
 [ext_resource type="Texture2D" uid="uid://c4s1bspcadnyr" path="res://Assets/nearbyPeople.png" id="3_bgddt"]
 [ext_resource type="Texture2D" uid="uid://ckj86x665ufem" path="res://Assets/leaderboard.png" id="4_3ny4w"]
 [ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_py8ng"]
+[ext_resource type="Theme" uid="uid://dsy6ymtcb8td" path="res://minesweeperGO_theme.tres" id="5_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://dl5xg8ncc8a7x" path="res://Assets/nearbyPeople_pressed.png" id="6_px6ne"]
+[ext_resource type="Texture2D" uid="uid://c61jy46tlvq4w" path="res://Assets/bevel_play_button.png" id="6_pxjwk"]
 [ext_resource type="Texture2D" uid="uid://di576q0d5foa1" path="res://Assets/leaderboard_press.png" id="8_i4pjc"]
 [ext_resource type="Texture2D" uid="uid://cu2kky6end4rt" path="res://Assets/cog_pressed.png" id="10_xc8ig"]
 
@@ -28,15 +31,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_xc8ig")
 
 [node name="top" type="MarginContainer" parent="." unique_id=1001956648]
+custom_minimum_size = Vector2(360, 0)
+custom_maximum_size = Vector2(360, -1)
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 40.0
-grow_horizontal = 2
+offset_right = 360.0
+offset_bottom = 116.0
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
+theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 16
 
 [node name="HBoxContainer" type="HBoxContainer" parent="top" unique_id=282121619]
@@ -199,22 +204,27 @@ theme_override_constants/margin_bottom = 2
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 size_flags_vertical = 10
+mouse_filter = 1
 theme = SubResource("Theme_e352i")
 value = 75.0
 show_percentage = false
 
 [node name="bottom" type="MarginContainer" parent="." unique_id=543340187]
+custom_minimum_size = Vector2(360, 0)
+custom_maximum_size = Vector2(360, -1)
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -154.0
-grow_horizontal = 2
+offset_left = -302.0
+offset_top = -200.0
+grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
 
 [node name="HSplitContainer" type="HBoxContainer" parent="bottom" unique_id=37935597]
 layout_mode = 2
@@ -223,16 +233,33 @@ alignment = 1
 [node name="MarginContainer" type="MarginContainer" parent="bottom/HSplitContainer" unique_id=2121647357]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_right = 20
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 16
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="bottom/HSplitContainer/MarginContainer" unique_id=139056224]
+layout_mode = 2
+texture = ExtResource("6_pxjwk")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="bottom/HSplitContainer/MarginContainer" unique_id=921120161]
+layout_mode = 2
+theme = ExtResource("5_i4pjc")
+theme_override_font_sizes/font_size = 48
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="bottom/HSplitContainer/MarginContainer" unique_id=332866898]
 custom_minimum_size = Vector2(0, 64)
 propagate_maximum_size = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 8
 theme_override_font_sizes/font_size = 64
-text = "Play "
+flat = true
 
 [node name="MarginContainer3" type="MarginContainer" parent="bottom/HSplitContainer" unique_id=1808819688]
 layout_mode = 2
@@ -259,6 +286,7 @@ theme_override_constants/separation = 4
 [node name="spotpasses" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=1266119591]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
+mouse_filter = 1
 texture_normal = ExtResource("3_bgddt")
 texture_pressed = ExtResource("6_px6ne")
 stretch_mode = 4
@@ -266,6 +294,7 @@ stretch_mode = 4
 [node name="leaderboard" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=800145789]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
+mouse_filter = 1
 texture_normal = ExtResource("4_3ny4w")
 texture_pressed = ExtResource("8_i4pjc")
 stretch_mode = 6
@@ -273,6 +302,17 @@ stretch_mode = 6
 [node name="settings" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=212368044]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
+mouse_filter = 1
 texture_normal = ExtResource("3_4cch8")
 texture_pressed = ExtResource("10_xc8ig")
 stretch_mode = 4
+
+[connection signal="mouse_entered" from="top/HBoxContainer" to="." method="_on_h_box_container_mouse_entered"]
+[connection signal="mouse_exited" from="top/HBoxContainer" to="." method="_on_h_box_container_mouse_exited"]
+[connection signal="button_down" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_button_up"]
+[connection signal="mouse_entered" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="bottom/HSplitContainer/MarginContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="bottom/HSplitContainer/MarginContainer3" to="." method="_on_margin_container_3_mouse_entered"]
+[connection signal="mouse_exited" from="bottom/HSplitContainer/MarginContainer3" to="." method="_on_margin_container_3_mouse_exited"]

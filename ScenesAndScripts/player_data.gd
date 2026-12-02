@@ -22,7 +22,7 @@ func _ready() -> void:
 	load_setts()
 	save_setts() #if youre reading this AIDAN let a man name his functions in a FUN(C)ky way.
 	actual_volume()
-	theme_pick()
+	#theme_pick()
 	get_tree().node_added.connect(themes)
 	load_image()
 	load_stats()
@@ -132,6 +132,7 @@ func avg_time(difficulty: String) -> String:
 	if solved[difficulty] == 0:
 		return "0:00"
 	var avg := int(total_time[difficulty]/solved[difficulty])
+	@warning_ignore("integer_division")
 	return "%d:%02d" % [avg / 60, avg%60]
 
 func leaderboard() -> Dictionary:
