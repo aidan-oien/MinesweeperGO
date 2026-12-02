@@ -75,7 +75,7 @@ func themes(node: Node) -> void:
 		return
 	if node is NinePatchRect or node is ColorRect:
 		node.self_modulate = theme_color
-	if node is Label and node.get_theme_color("font color") != Color.RED: #so it skips over the level
+	if node is Label and node.get_theme_color("font_color") != Color.RED: #so it skips over the level
 		node.add_theme_color_override("font_color", text_color)
 		
 

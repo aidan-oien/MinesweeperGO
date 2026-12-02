@@ -292,6 +292,7 @@ texture_pressed = ExtResource("6_px6ne")
 stretch_mode = 4
 
 [node name="leaderboard" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=800145789]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 mouse_filter = 1
@@ -300,6 +301,7 @@ texture_pressed = ExtResource("8_i4pjc")
 stretch_mode = 6
 
 [node name="settings" type="TextureButton" parent="bottom/HSplitContainer/MarginContainer3/MarginContainer2/VBoxContainer" unique_id=212368044]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 mouse_filter = 1

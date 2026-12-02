@@ -3,7 +3,6 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	PlayerData.board_solved("test", "Expert", 95.0)
 	%Name_Label.text = PlayerData.player_name
 	if PlayerData.pfp:
 		%pfp.texture = PlayerData.pfp
@@ -17,6 +16,8 @@ func _ready() -> void:
 	%Edit_pfp_Button.pressed.connect(edit_pfp)
 	%Back_Button.pressed.connect(back)
 	%FileDialog.file_selected.connect(pfp_chosen)#idk
+	get_viewport()
+	landscape()
 	
 func edit_name() -> void:
 	%Name_Edit.text = PlayerData.player_name
@@ -44,3 +45,10 @@ func pfp_chosen(path: String) -> void:
 	
 func back () -> void: 
 	get_tree().change_scene_to_file("res://ScenesAndScripts/settings.tscn")
+	
+func landscape() -> void:
+	var screen := get_viewport().get_visible_rect().size
+	if screen.x > screen.y and scene_file_path == "res://ScenesAndScripts/profile.tscn":
+		get_tree().change_scene_to_file.call_deferred("res://ScenesAndScripts/profile_landscape.tscn")
+	elif screen.x < screen.y and scene_file_path == "res://ScenesAndScripts/profile_landscape.tscn":
+		get_tree().change_scene_to_file.call_deferred("res://ScenesAndScripts/profile.tscn")

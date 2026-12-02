@@ -10,6 +10,9 @@ signal isUISelected( isSelected : bool )
 signal playBoard
 
 func _ready() -> void:
+	%leaderboard.pressed.connect(leaderboard_pressed)
+	%settings.pressed.connect(settings_pressed)
+
 	disable_button()
 
 func disable_button():
@@ -50,3 +53,9 @@ func _on_h_box_container_mouse_entered() -> void:
 
 func _on_h_box_container_mouse_exited() -> void:
 	isUISelected.emit( false )
+	
+func leaderboard_pressed() -> void:
+	get_tree().change_scene_to_file("res://ScenesAndScripts/leaderboard.tscn")
+
+func settings_pressed() -> void:
+	get_tree().change_scene_to_file("res://ScenesAndScripts/settings.tscn")
