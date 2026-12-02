@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://ua4oy760jv2k"]
+[gd_scene format=3 uid="uid://k1c4ete72pot"]
 
-[ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="1_1q1b1"]
-[ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="1_18lhw"]
-[ext_resource type="Script" uid="uid://df3bmobnn5ksn" path="res://ScenesAndScripts/profile_page.gd" id="1_l5fpm"]
-[ext_resource type="Texture2D" uid="uid://b10uqnffryyxx" path="res://Assets/placeholder_image.png" id="2_18lhw"]
-[ext_resource type="Texture2D" uid="uid://bx6l48c2f4wbv" path="res://Assets/edit.png" id="3_l5fpm"]
-[ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="4_mvqhw"]
-[ext_resource type="Texture2D" uid="uid://coia3e004l34w" path="res://Assets/back.png" id="5_7krmm"]
+[ext_resource type="Script" uid="uid://df3bmobnn5ksn" path="res://ScenesAndScripts/profile_page.gd" id="1_s4d21"]
+[ext_resource type="Texture2D" uid="uid://dp5x0xdplgk5w" path="res://Assets/bevel.png" id="2_4qfow"]
+[ext_resource type="Texture2D" uid="uid://bnor3e7g388x6" path="res://Assets/inset.png" id="3_pbmw3"]
+[ext_resource type="Texture2D" uid="uid://b10uqnffryyxx" path="res://Assets/placeholder_image.png" id="4_3spfd"]
+[ext_resource type="Texture2D" uid="uid://bx6l48c2f4wbv" path="res://Assets/edit.png" id="5_tr7w5"]
+[ext_resource type="Texture2D" uid="uid://dliej55w4j6hb" path="res://Assets/ssd_inset.png" id="6_wr63w"]
+[ext_resource type="Texture2D" uid="uid://coia3e004l34w" path="res://Assets/back.png" id="7_3j3g3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o4dpx"]
 bg_color = Color(0, 0.19607843, 0, 1)
@@ -25,7 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l5fpm")
+script = ExtResource("1_s4d21")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1579544362]
 layout_mode = 1
@@ -44,7 +44,7 @@ theme_override_constants/margin_bottom = 32
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_18lhw")
+texture = ExtResource("2_4qfow")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
@@ -65,7 +65,7 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_1q1b1")
+texture = ExtResource("3_pbmw3")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
@@ -82,7 +82,7 @@ theme_override_constants/margin_bottom = 4
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-texture = ExtResource("2_18lhw")
+texture = ExtResource("4_3spfd")
 expand_mode = 1
 stretch_mode = 6
 
@@ -90,7 +90,7 @@ stretch_mode = 6
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-texture_normal = ExtResource("3_l5fpm")
+texture_normal = ExtResource("5_tr7w5")
 
 [node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=652392394]
 layout_mode = 2
@@ -126,25 +126,24 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 16
 text = "xXx_SealLover_xXx"
 
-[node name="Name_Edit" type="LineEdit" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer/Name_Label" unique_id=2037268468]
+[node name="Name_Edit" type="LineEdit" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2037268468]
 unique_name_in_owner = true
-layout_mode = 0
-offset_right = 149.2271
-offset_bottom = 31.0
+layout_mode = 2
+size_flags_horizontal = 3
 flat = true
 
 [node name="Edit_Name_Button" type="TextureButton" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=681981036]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-texture_normal = ExtResource("3_l5fpm")
+texture_normal = ExtResource("5_tr7w5")
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer" unique_id=397244782]
 layout_mode = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/VBoxContainer/MarginContainer2" unique_id=2081125103]
 layout_mode = 2
-texture = ExtResource("4_mvqhw")
+texture = ExtResource("6_wr63w")
 patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
@@ -177,7 +176,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/VBoxContainer/MarginContainer4/HBoxContainer/MarginContainer2" unique_id=2111135772]
 layout_mode = 2
-texture = ExtResource("4_mvqhw")
+texture = ExtResource("6_wr63w")
 patch_margin_left = 2
 patch_margin_top = 2
 patch_margin_right = 2
@@ -230,7 +229,7 @@ theme_override_constants/margin_bottom = 4
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_1q1b1")
+texture = ExtResource("3_pbmw3")
 patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
@@ -334,7 +333,7 @@ theme_override_constants/margin_bottom = 0
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/VBoxContainer/MarginContainer/MarginContainer/ItemList/VBoxContainer/Divider" unique_id=1315505708]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
-texture = ExtResource("4_mvqhw")
+texture = ExtResource("6_wr63w")
 patch_margin_left = 1
 patch_margin_top = 1
 patch_margin_right = 1
@@ -419,7 +418,7 @@ theme_override_constants/margin_bottom = 8
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
-texture_normal = ExtResource("5_7krmm")
+texture_normal = ExtResource("7_3j3g3")
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1052740554]
 unique_name_in_owner = true

@@ -3,6 +3,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	PlayerData.board_solved("test", "Expert", 95.0)
 	%Name_Label.text = PlayerData.player_name
 	if PlayerData.pfp:
 		%pfp.texture = PlayerData.pfp
