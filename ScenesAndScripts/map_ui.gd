@@ -25,8 +25,8 @@ func _ready() -> void:
 	%settings.pressed.connect(settings_pressed)
 
 	disable_button()
-	leaderboard_button.pressed.connect(_on_leaderboard_pressed)
-	settings_button.pressed.connect(_on_settings_pressed)
+	#leaderboard_button.pressed.connect(_on_leaderboard_pressed)
+	#settings_button.pressed.connect(_on_settings_pressed)
 
 func disable_button():
 	buttonSprite.texture = load("res://Assets/bevel_unavailable_pressed.png")

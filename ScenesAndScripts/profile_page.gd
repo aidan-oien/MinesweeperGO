@@ -25,12 +25,24 @@ func edit_name() -> void:
 	%Name_Edit.show()
 	%Name_Edit.grab_focus()
 
+
 func nickname(text: String) -> void:
-	if text.strip_edges() != "":
-		PlayerData.change_name(text)
-	%Name_Label.text = PlayerData.player_name
-	%Name_Edit.hide()
-	%Name_Label.show()
+	var legalCharacters : PackedByteArray = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-".to_utf16_buffer()
+	var newName = %Name_Edit.text.to_utf16_buffer()
+	var legalName : bool = true
+	for letter in newName:
+		if !legalCharacters.has(letter):
+			legalName = false
+	if legalName:
+		if text.strip_edges() != "":
+			PlayerData.change_name(text)
+		%Name_Label.text = PlayerData.player_name
+		%Name_Edit.hide()
+		%Name_Label.show()
+	else:
+		if Engine.has_singleton("ToastPlugin"):
+			var toast_plugin = Engine.get_singleton("ToastPlugin")
+			toast_plugin.showToast("Illegal Name! a-z, A-Z, '-' and '_' only!", 0, 0, 0, 0)
 
 func edit_pfp() -> void:
 	%FileDialog.popup_centered()#idk
