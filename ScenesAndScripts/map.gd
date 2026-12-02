@@ -13,6 +13,7 @@ const MAX_ACCURACY_M := 50.0
 @export var player: Node3D
 @export var testMesh: MeshInstance3D
 @export var map_ui: mapUI
+@export var pois: PoiManager
 
 var isUISelected : bool
 var mouseBlock : bool
@@ -61,6 +62,7 @@ func _ready() -> void:
 	if camera_anchor == null: missing.append("camera_anchor")
 	if tiles == null: missing.append("tiles")
 	if player == null: missing.append("player")
+	if pois == null: missing.append("pois")
 	if not missing.is_empty():
 		push_error("Not assigned in Inspector: " + ", ".join(missing))
 		set_process(false)
@@ -103,6 +105,7 @@ func _process( _delta: float ) -> void:
 	if selectedMarkerId == -1:
 		camera_anchor.position = player.position
 	tiles.update_center(player.position)
+	pois.update_center(player.position)
 	
 func _physics_process( _delta: float ) -> void:
 	if camera_vel != 0:

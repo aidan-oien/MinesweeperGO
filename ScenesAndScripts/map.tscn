@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dt5ygslnv6e2d" path="res://ScenesAndScripts/map_ui.tscn" id="4_p5pve"]
 [ext_resource type="Script" uid="uid://do8gyrqmrngys" path="res://ScenesAndScripts/tile_manager.gd" id="5_1fk8k"]
 [ext_resource type="Texture2D" uid="uid://bdigqixwdd332" path="res://Assets/texture_dev_01.png" id="5_13xtt"]
+[ext_resource type="PackedScene" uid="uid://bjpyqr8w0haky" path="res://ScenesAndScripts/board_marker.tscn" id="5_urblq"]
+[ext_resource type="Script" uid="uid://l5nhpj01ry3d" path="res://ScenesAndScripts/poi_manager.gd" id="6_13xtt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xmkr1"]
 sky_top_color = Color(0.23026454, 0.4507408, 1, 1)
@@ -126,7 +128,7 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_1fk8k")
 size = Vector2(100, 100)
 
-[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "camera_angle", "camera", "tiles", "player", "testMesh", "map_ui")]
+[node name="Map" type="Node3D" unique_id=237678804 node_paths=PackedStringArray("camera_anchor", "camera_angle", "camera", "tiles", "player", "testMesh", "map_ui", "pois")]
 script = ExtResource("1_e0an3")
 camera_anchor = NodePath("CameraAnchor")
 camera_angle = NodePath("CameraAnchor/cameraAngle")
@@ -135,6 +137,7 @@ tiles = NodePath("Tiles")
 player = NodePath("Player")
 testMesh = NodePath("MeshInstance3D")
 map_ui = NodePath("mapUI")
+pois = NodePath("PointsOfInterest")
 
 [node name="CameraAnchor" type="Marker3D" parent="." unique_id=873600687]
 transform = Transform3D(0.93969256, 0, -0.34202006, 0, 0.99999994, 0, 0.3420201, 0, 0.93969244, 0, 0, 0)
@@ -176,3 +179,8 @@ mesh = SubResource("PlaneMesh_fnwo5")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=1061361531]
 script = ExtResource("5_1fk8k")
+
+[node name="PointsOfInterest" type="Node3D" parent="." unique_id=680315419 node_paths=PackedStringArray("tiles")]
+script = ExtResource("6_13xtt")
+tiles = NodePath("../Tiles")
+marker_scene = ExtResource("5_urblq")
