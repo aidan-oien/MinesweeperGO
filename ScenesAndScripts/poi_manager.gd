@@ -175,7 +175,7 @@ func _spawn_marker(el: Dictionary) -> bool:
 	add_child(m)
 	m.cameraAnchor = map.camera_anchor
 	m.set_marker_name( tags["name"] )
-	m.set_marker_difficulty( Globals.EXPERT )
+	m.set_marker_difficulty( clamp(bad_hash( tags["name"] ) % 3,Globals.EASY,Globals.EXPERT) )
 	m.markerHovered.connect( map.updateHoveredMarkerId )
 	m.markerSelected.connect( map.selectMarker )
 	map.boardMarkers.get_or_add( m.id, m )
@@ -194,3 +194,10 @@ func _error_text(body: PackedByteArray) -> String:
 	re.compile("<[^>]*>")
 	t = re.sub(t, " ", true).replace("\n", " ")
 	return " ".join(t.split(" ", false)).left(400)
+
+func bad_hash( nameStr : String ) -> int:
+	var seedInt : int = 0
+	for i in nameStr.to_ascii_buffer():
+		seedInt *= 10
+		seedInt += i
+	return seedInt
