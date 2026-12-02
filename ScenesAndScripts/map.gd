@@ -7,6 +7,8 @@ const START_LON := -81.2001
 const DEBUG_SPEED := 0.5       
 const MAX_ACCURACY_M := 50.0 
 
+const BOARD_SCENE := "res://ScenesAndScripts/minesweeper_board.tscn"
+
 @export var camera_anchor: Marker3D
 @export var camera_angle: Marker3D
 @export var camera : Camera3D
@@ -220,4 +222,6 @@ func switchMarker():
 		camera_anchor_tween.play()
 
 func startGame():
-	pass
+	Globals.MINESWEEPER_DIFFICULTY = boardMarkers.get(selectedMarkerId).difficulty
+	Globals.MINESWEEPER_BOARD_NAME = boardMarkers.get(selectedMarkerId).locationName
+	get_tree().change_scene_to_file(BOARD_SCENE)

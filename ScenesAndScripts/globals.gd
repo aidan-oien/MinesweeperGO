@@ -17,3 +17,7 @@ const DIFFICULTY_BOARD_SIZE : Dictionary = {
 	INTERMEDIATE: Vector3(16,16,40),
 	EXPERT: Vector3(16,30,99)
 }
+
+var MINESWEEPER_DIFFICULTY : int = 0
+var MINESWEEPER_BOARD_NAME : String = ""
+var MINESWEEPER_RESULT_TIME : int = 0

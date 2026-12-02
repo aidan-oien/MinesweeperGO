@@ -2,11 +2,13 @@ extends GridContainer
 
 @export var flag_button: TextureButton
 @export var face_button: TextureButton
-@export var settings_button: TextureButton
+@export var back_button: TextureButton
 @export var mine_label: Label
 @export var timer_label: Label
 @export var board_container: Container
 @onready var label: Label = $"../../../../Label"
+
+const MAP_SCENE := "res://ScenesAndScripts/map.tscn"
 
 static var flagmode : bool = false
 static var is_screen_touched : bool = false
@@ -15,10 +17,11 @@ static var game_complete : bool = false
 
 signal gameComplete( isWin : bool, timeToCompletion : int, seed : String )
 
-var SEED : String = "Health Sciences: IIajsdhjkajhsdkjhaskdjh"
-var COLS : int = 16
-var ROWS : int = 30
-var MINES : int = 99 # numbers above TOTAL will be clamped
+var boardSize : Vector3 = Globals.DIFFICULTY_BOARD_SIZE.get(Globals.MINESWEEPER_DIFFICULTY)
+var SEED : String = Globals.MINESWEEPER_BOARD_NAME
+var COLS : int = boardSize.x
+var ROWS : int = boardSize.y
+var MINES : int = boardSize.z
 
 var TOTAL : int = COLS * ROWS
 var win : bool = false
@@ -139,6 +142,8 @@ func _ready() -> void:
 	add_child(timer)
 	
 	MINES = clamp( MINES, 0, TOTAL )
+	mine_label.add_theme_color_override("font_color","#ff0000")
+	timer_label.add_theme_color_override("font_color","#ff0000")
 	mine_label.text = "%03d" % (MINES - FLAGS)
 	
 	columns = COLS
@@ -169,6 +174,9 @@ func _ready() -> void:
 				continue
 			board.get( Vector2i( num_x, num_y ) ).number += 1
 		minesPlaced += 1
+	
+	flagmode = false
+	Cell.flagmode = flagmode
 	
 	# reveal all
 	#for i in COLS * ROWS:
@@ -270,7 +278,18 @@ func check_win_state() -> void:
 		face_button.texture_normal = load( "res://Assets/face_win.png" )
 		face_button.texture_pressed = load( "res://Assets/face_win_pressed.png" )
 		print("win!")
-		gameComplete.emit( true, time, SEED )
+		if Engine.has_singleton("ToastPlugin"):
+			var toast_plugin = Engine.get_singleton("ToastPlugin")
+			toast_plugin.showToast("You win!", 0, 0, 0, 0)
+		#gameComplete.emit( true, time, SEED )
+		var d : String = "Undefined"
+		if Globals.MINESWEEPER_DIFFICULTY == Globals.EASY:
+			d = "Easy"
+		if Globals.MINESWEEPER_DIFFICULTY == Globals.INTERMEDIATE:
+			d = "INTERMEDIATE"
+		if Globals.MINESWEEPER_DIFFICULTY == Globals.EXPERT:
+			d = "EXPERT"			
+		PlayerData.board_solved( Globals.MINESWEEPER_BOARD_NAME, d, time )
 
 # reveal all the mines on the board, this is also the game over function
 func reveal_mines( hitCell : Cell ) -> void:
@@ -286,7 +305,7 @@ func reveal_mines( hitCell : Cell ) -> void:
 		if cell.flagged and !cell.isMine:
 			cell.wrong_flag()
 	)
-	gameComplete.emit( false, time, SEED )
+	#gameComplete.emit( false, time, SEED )
 
 # locks cells so they can't be pressed, activated when game is over or when dragging or pinching
 func lock_cells() -> void:
@@ -341,9 +360,9 @@ func _on_face_button_pressed() -> void:
 	face_button.texture_normal = load( "res://Assets/face.png" )
 	face_button.texture_pressed = load( "res://Assets/face_pressed.png" )
 
-# settings button functionality
+# back button functionality
 func _on_settings_button_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file(MAP_SCENE)
 
 func cell_held() -> void:
 	face_button.texture_normal = load( "res://Assets/face_click.png" )
