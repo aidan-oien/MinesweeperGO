@@ -77,7 +77,9 @@ func _ready() -> void:
 	_make_debug_label()
 
 	if OS.get_name() == "Android":
-		#_set_debug("Waiting for GPS")
+		_set_debug("Waiting for GPS...")
+		if LocationState.has_fix:
+			_start_at(LocationState.lat, LocationState.lon)
 		_setup_gps()
 	else:
 		# PC: start at the debug location and use the arrow keys.
@@ -142,15 +144,12 @@ func _on_location(data: Dictionary) -> void:
 	if acc > MAX_ACCURACY_M:
 		return
 
+	LocationState.has_fix = true
+	LocationState.lat = lat
+	LocationState.lon = lon
+
 	if not has_first_fix:
-		# Center the whole map on the player's real location.
-		has_first_fix = true
-		tiles.set_origin(lat, lon)
-		player.position = Vector3.ZERO
-		target_pos = Vector3.ZERO
-		if selectedMarkerId == -1:
-			camera_anchor.position = Vector3.ZERO
-		tiles.update_center(Vector3.ZERO)
+		_start_at(lat, lon)
 	else:
 		target_pos = tiles.latlon_to_world(lat, lon)
 
@@ -221,3 +220,11 @@ func switchMarker():
 
 func startGame():
 	pass
+
+func _start_at(lat: float, lon: float) -> void:
+	has_first_fix = true
+	tiles.set_origin(lat, lon)
+	player.position = Vector3.ZERO
+	target_pos = Vector3.ZERO
+	camera_anchor.position = Vector3.ZERO
+	tiles.update_center(Vector3.ZERO)

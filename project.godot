@@ -20,6 +20,7 @@ config/icon="uid://wkaxd6pjw15e"
 PlayerData="*uid://cdq31lr6e8qyq"
 Orientation="*uid://br5lya82kqwx8"
 Globals="*uid://dbmhdv4ygihni"
+LocationState="*uid://ck02sg1q80dh4"
 
 [display]
 
